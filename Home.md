@@ -1,0 +1,29 @@
+# Earning experience
+You can earn experience just playing the game normally, breaking woods, killing creatures, mining, etc.
+
+### Hunter
+Increases all types of damages you deal in others creatures and players, you can earn it by killing entities, the type of entity should give you more experience, the stronger the entitity more experiency you will earn
+
+### Bow
+Using bows will increase the damage of the arrow and the bow, simple that.
+
+### Cutlery
+The art of using knifes, using knifes to harvest entities will increase the cutlery experience, you should have the knifes damages increased and the entity drop increased when harvesting, dealing damage with knifes also increase the cutlery experience.
+
+### Spear
+Using the spear will increase the damage of throwing the spear and the normal spear hit.
+
+### Axe
+Breaking trees and breaking wood will increase the axe levels, with good levels you will break woods and trees much faster, also the axe damage will be increased, you also earn experience by dealing damage with axes.
+
+### Pickaxe
+Mining ores and stones will increase the pickaxe experience, with good levels you will earn more ore drops from ores and have much faster mining speed, you also earn experience by dealing damage with pickaxes.
+
+### Shovel
+Digging soils and derivateds will increase the shovel experience, the mining speed and the damage, you also earn by dealing damage with shovels.
+
+### Farming
+Increase the drop rate from crops, you will earn experience by harvest crops in the final stage or penultimate stage, but be aware the penultimate will have the experience decreased, you can still earn experience by tilling soils.
+
+### Cooking
+Earn more servings quantity and more days until rooting the cooked food, earn experience by simple cooking in firepit.
