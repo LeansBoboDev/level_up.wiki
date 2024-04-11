@@ -1,3 +1,6 @@
+# Configuration
+You can check the configurations [here](https://github.com/LeandroTheDev/level_up/wiki/Configurations) and see what each configuration does, to access the configurations files you can find it in modfolder/assets/config/
+
 # Earning experience
 You can earn experience just playing the game normally, breaking woods, killing creatures, mining, etc.
 
@@ -5,7 +8,7 @@ You can earn experience just playing the game normally, breaking woods, killing 
 Increases all types of damages you deal in others creatures and players, you can earn it by killing entities, the type of entity should give you more experience, the stronger the entitity more experiency you will earn
 
 ### Bow
-Using bows will increase the damage of the arrow and the bow, simple that.
+Using bows will increase the damage of the arrow and the bow also reducing the chance to lose the arrow on using.
 
 ### Cutlery
 The art of using knifes, using knifes to harvest entities will increase the cutlery experience, you should have the knifes damages increased and the entity drop increased when harvesting, dealing damage with knifes also increase the cutlery experience.
