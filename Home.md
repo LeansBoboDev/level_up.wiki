@@ -8,10 +8,10 @@ You can earn experience just playing the game normally, breaking woods, killing 
 Increases all types of damages you deal in others creatures and players, you can earn it by killing entities, the type of entity should give you more experience, the stronger the entitity more experiency you will earn
 
 ### Bow
-Using bows will increase the damage of the arrow and the bow also reducing the chance to lose the arrow on using.
+Using bows will increase the damage, precision and the arrows will get less chance to be destroyed on use
 
-### Cutlery
-The art of using knifes, using knifes to harvest entities will increase the cutlery experience, you should have the knifes damages increased and the entity drop increased when harvesting, dealing damage with knifes also increase the cutlery experience.
+### Knife
+The art of using knifes, using knifes to harvest entities will increase the knife experience, you should have the knifes damages increased and the entity drop increased when harvesting, dealing damage with knifes also increase the knife experience.
 
 ### Spear
 Using the spear will increase the damage of throwing the spear and the normal spear hit.
@@ -30,6 +30,9 @@ Increase the drop rate from crops, you will earn experience by harvest crops in 
 
 ### Cooking
 Earn more servings quantity and more days until rooting the cooked food, earn experience by simple cooking in firepit.
+
+### Vitality
+Increase the player health and regeneration by getting damaged.
 
 ### General
 The level for your tools like axe, pickaxe, shovel, have a chance to not use durability depending on your level, for example if you have a pickaxe level 20 you probably have 25% o chance of not using durability.
