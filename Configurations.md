@@ -29,3 +29,9 @@ levelstats folders stores all others data about the level system, and for each l
 - levelChanceToNotLoseArrowReduceQuantityEveryLevel => the actual chance that will be reduced after levelChanceToNotLoseArrowReduceIncreaseEveryLevel
 - levelBaseAimAccuracy => base aim accuracy for shotting or throwing with the tool
 - levelIncreaseAimAccuracyPerLevel => accuracy gained each level the player has with the tool
+- levelEXPPerTill => experience gained by tilling the soil
+- levelBaseHarvestMultiply => base amount of drops will be get after harvesting things of the level type
+- levelIncrementHarvestMultiplyPerLevel => each level will increase this amount of the harvest drop rate
+
+### Farming crops
+farmingcrops.json stores the crops that you will earn experience by breaking
