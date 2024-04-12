@@ -23,3 +23,9 @@ levelstats folders stores all others data about the level system, and for each l
 - levelDurabilityRestoreChancePerLevel => chance increased for not losing the durability per level
 - levelDurabilityRestoreEveryLevelReduceChance => each level that will reduce the chance earned by levels, for example: until level 5 you earn 2.0, but after level 5 you are earning only 1.5 chances.
 - levelDurabilityRestoreReduceChanceForEveryLevel => the actual chance that will be reduced after levelDurabilityRestoreEveryLevelReduceChance
+- levelBaseChanceToNotLoseArrow => base chance to not losing the arrow when shotting to entity
+- levelChanceToNotLoseArrowBaseIncreasePerLevel => how much chance you will earn per level to not lose the arrow when shotting
+- levelChanceToNotLoseArrowReduceIncreaseEveryLevel => each level that will reduce the chance earned by levels, for example: until level 5 you earn 2.0, but after level 5 you are earning only 1.5 chances.
+- levelChanceToNotLoseArrowReduceQuantityEveryLevel => the actual chance that will be reduced after levelChanceToNotLoseArrowReduceIncreaseEveryLevel
+- levelBaseAimAccuracy => base aim accuracy for shotting or throwing with the tool
+- levelIncreaseAimAccuracyPerLevel => accuracy gained each level the player has with the tool
