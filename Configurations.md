@@ -32,6 +32,13 @@ levelstats folders stores all others data about the level system, and for each l
 - levelEXPPerTill => experience gained by tilling the soil
 - levelBaseHarvestMultiply => base amount of drops will be get after harvesting things of the level type
 - levelIncrementHarvestMultiplyPerLevel => each level will increase this amount of the harvest drop rate
-
+- levelBaseOreMultiply => increase the ore drop rate by breaking with the tool
+- levelIncrementOreMultiplyPerLevel => each level will increase this amount of the ore drop rate
+- levelEXPMultiplyByDamage => based on the damage will multiply the xp every levelEXPIncreaseByAmountDamage
+- levelEXPIncreaseByAmountDamage => every this damage will increase the experience gained
+- levelBaseHP => base character health
+- levelBaseHPRegen => base character health regeneration
+- levelHPIncreasePerLevel => every level increase this amount of health
+- levelHPRegenIncreasePerLevel => every level increase this amount of health regeneration
 ### Farming crops
 farmingcrops.json stores the crops that you will earn experience by breaking
