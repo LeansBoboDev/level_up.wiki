@@ -44,7 +44,7 @@ levelstats folders stores all others data about the level system, and for each l
 farmingcrops.json stores the crops that you will earn experience by breaking
 
 # Base
-base.json is the main configuration for the mods, here you can change a wider range of settings
+base.json is the main configuration for the level up, here you can change a wider range of settings
 - enableHardcore => enable or disable losing experience when the player dies
 - hardcoreLosePercentage => the percentage that the player will CONTINUE with, for example you have 100 experience want you want to lose only 20% of it, you need to use the ``0.8``, 50% use the ``0.5``, 80% use the ``0.2``
 - enableDurabilityMechanic => enable or disable the chance for not losing durability based in level tool
