@@ -36,3 +36,6 @@ Increase the player health and regeneration by getting damaged.
 
 ### General
 The level for your tools like axe, pickaxe, shovel, have a chance to not use durability depending on your level, for example if you have a pickaxe level 20 you probably have 25% o chance of not using durability. (default)
+
+# Commands
+For server administration or single player tests, there some commands to handle the experience from players, you can look at [command](https://github.com/LeandroTheDev/level_up/wiki/Commands) section
