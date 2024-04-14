@@ -1,5 +1,7 @@
 Some commands for handling the experience for players, only players with root privileges can use it or server console.
 
+Level Type first character needs to be in upper case!
+
 ``Execute without the commas``
 - /levelup changeexperience "level" "name" "exp" => change the player experience to a desired experience
 - > /levelup changeexperience Bow test 1000
