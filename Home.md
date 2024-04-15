@@ -20,7 +20,7 @@ Using the spear will increase the damage of throwing the spear, precision and th
 Breaking trees and breaking wood will increase the axe levels, with good levels you will break woods and trees much faster, also the axe damage will be increased, you also earn experience by dealing damage with axes.
 
 ### Pickaxe
-Mining ores and stones will increase the pickaxe experience, with good levels you will earn more ore drops from ores and have much faster mining speed, you also earn experience by dealing damage with pickaxes.
+Mining ores and stones will increase the pickaxe experience, with good levels you will earn more ore drops from ores and have much faster mining speed, you also earn experience by dealing damage with pickaxes and mining ores gives you more experience.
 
 ### Shovel
 Digging soils and derivateds will increase the shovel experience, the mining speed and the damage, you also earn by dealing damage with shovels.
