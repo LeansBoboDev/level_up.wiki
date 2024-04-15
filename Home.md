@@ -14,7 +14,7 @@ Using bows will increase the damage, precision and the arrows will get less chan
 The art of using knifes, using knifes to harvest entities will increase the knife experience, you should have the knifes damages increased and the entity drop increased when harvesting, dealing damage with knifes also increase the knife experience.
 
 ### Spear
-Using the spear will increase the damage of throwing the spear and the normal spear hit.
+Using the spear will increase the damage of throwing the spear, precision and the normal spear hit.
 
 ### Axe
 Breaking trees and breaking wood will increase the axe levels, with good levels you will break woods and trees much faster, also the axe damage will be increased, you also earn experience by dealing damage with axes.
