@@ -29,10 +29,16 @@ Digging soils and derivateds will increase the shovel experience, the mining spe
 Increase the drop rate from crops, you will earn experience by harvest crops in the final stage or penultimate stage, but be aware the penultimate will have the experience decreased, you can still earn experience by tilling soils.
 
 ### Cooking
-Earn more servings quantity and more days until rooting the cooked food, earn experience by simple cooking in firepit.
+Earn more servings quantity and more fresh days when cooking, earn experience by simple cooking in firepit.
 
 ### Vitality
 Increase the player health and regeneration by getting damaged.
+
+### Leather Armors
+Receive less damage using leather armors, the more level you have and more armors do you have equipped the more reduction you will receive
+
+### Chain Armors
+Receive less damage using chain armors, the more level you have and more armors do you have equipped the more reduction you will receive
 
 ### General
 The level for your tools like axe, pickaxe, shovel, have a chance to not use durability depending on your level, for example if you have a pickaxe level 20 you probably have 25% o chance of not using durability. (default)
