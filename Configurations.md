@@ -53,10 +53,10 @@ farmingcrops.json stores the crops that you will earn experience by breaking, if
 ### Cooking
 cookingpots.json stores all cooked pots ids and the experience to multiply, cookingsingles.json stores all the single foods and the experience to multiply
 
+Cooking pots and single cookings works in differents ways so is necessary to not added cookings singles in cooking pots and cooking pots in cooking singles.
+
 ### Armors
 levelarmoritems.json stores all armors for that level and the resistance multiply.
-
-Cooking pots and single cookings works in differents ways so is necessary to not added cookings singles in cooking pots and cooking pots in cooking singles.
 
 # Base
 base.json is the main configuration for the level up, here you can change a wider range of settings
