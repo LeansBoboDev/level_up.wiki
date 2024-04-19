@@ -40,8 +40,23 @@ levelstats folders stores all others data about the level system, and for each l
 - levelBaseHPRegen => base character health regeneration
 - levelHPIncreasePerLevel => every level increase this amount of health
 - levelHPRegenIncreasePerLevel => every level increase this amount of health regeneration
+- levelBaseSmithAnimationSpeed => increase the base animation speed for smithing in anvil
+- levelIncreaseSmithAnimationSpeedPerLevel => increase every level the levelBaseSmithAnimationSpeed
+- levelBaseChanceToDouble => base chance for duplicating incomings results
+- levelIncreaseChanceToDoublePerLevel => the base amount for increasing the levelBaseChanceToDouble every level
+- levelIncreaseChanceToDoublePerLevelReducerPerLevel => every this level will reduce the levelIncreaseChanceToDoublePerLevel amount
+- levelIncreaseChanceToDoublePerLevelReducer => actual quantity to reduce for every levelIncreaseChanceToDoublePerLevelReducerPerLevel
+
 ### Farming crops
-farmingcrops.json stores the crops that you will earn experience by breaking
+farmingcrops.json stores the crops that you will earn experience by breaking, if you add a block code id you will earn farming experience by breaking it.
+
+### Cooking
+cookingpots.json stores all cooked pots ids and the experience to multiply, cookingsingles.json stores all the single foods and the experience to multiply
+
+### Armors
+levelarmoritems.json stores all armors for that level and the resistance multiply.
+
+Cooking pots and single cookings works in differents ways so is necessary to not added cookings singles in cooking pots and cooking pots in cooking singles.
 
 # Base
 base.json is the main configuration for the level up, here you can change a wider range of settings
@@ -49,5 +64,6 @@ base.json is the main configuration for the level up, here you can change a wide
 - hardcoreLosePercentage => the percentage that the player will CONTINUE with, for example you have 100 experience and you want to lose only 20% of it, you need to use the ``0.8``, 50% use the ``0.5``, 80% use the ``0.2``
 - enableDurabilityMechanic => enable or disable the chance for not losing durability based in level tool
 - enableLevel... => enable or disable the functionalities for that level
+- cookingFirePitOverflow => if some recipe is missing or 100 players in the server cooking at the same time can cause a firepit overflow, this variavel will stop the cooking experience function to not crash the server, but all experience and new cooking stats will be lost, normally the error for "Cooking overflowed" will cause by a missing cooking recipe in cookingpots.json or cookingsingle.json
 - disableServerChannel => disable the channel for client communicating with the server, this is totally necessary for single player but not necessary for dedicated servers, if you have the server channel enabled on your dedicated server a malicious player who knows programming well can send messages to increase his experience
 - enableExtendedLog => disable or enable the extended logs, used when you find some bug and you need to post some [issue](https://github.com/LeandroTheDev/level_up/issues)
