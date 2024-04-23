@@ -57,6 +57,9 @@ levelstats folders stores all others data about the level system, and for each l
 ### Farming crops
 farmingcrops.json stores the crops that you will earn experience by breaking, if you add a block code id you will earn farming experience by breaking it.
 
+### Pickaxes ores
+pickaxesores.json stores all the ores that you will earn experience by breaking
+
 ### Cooking
 cookingpots.json stores all cooked pots ids and the experience to multiply, cookingsingles.json stores all the single foods and the experience to multiply
 
