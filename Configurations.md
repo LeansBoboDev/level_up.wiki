@@ -46,6 +46,13 @@ levelstats folders stores all others data about the level system, and for each l
 - levelIncreaseChanceToDoublePerLevel => the base amount for increasing the levelBaseChanceToDouble every level
 - levelIncreaseChanceToDoublePerLevelReducerPerLevel => every this level will reduce the levelIncreaseChanceToDoublePerLevel amount
 - levelIncreaseChanceToDoublePerLevelReducer => actual quantity to reduce for every levelIncreaseChanceToDoublePerLevelReducerPerLevel
+- levelArmorBaseDamageReduction => base reduction for damage received using this type of armor
+- levelArmorDamageReductionPerLevel => reduction earned per player level
+- levelArmorEXPIncreaseByAmountDamage => every damage the player receive will multiply by levelArmorEXPIncreaseByAmountDamage amount
+- levelArmorEXPPerReceiveHit => the base experience earned every damage received
+- levelArmorEXPIncreaseByAmountDamage => multiply levelArmorEXPPerReceiveHit earned for every levelArmorEXPIncreaseByAmountDamage
+- levelBaseReduction => base reduction for incoming damage received using this type of tool
+- levelIncrementReductionPerLevel => amount of reduction reduced every player level
 
 ### Farming crops
 farmingcrops.json stores the crops that you will earn experience by breaking, if you add a block code id you will earn farming experience by breaking it.
