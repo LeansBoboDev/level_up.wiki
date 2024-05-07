@@ -2,7 +2,7 @@
 entityexp folder stores all tools levels that the player will earn by killing entity with the tool, for example the axe.json file stores all entities and experience that axe will earn by killing that entities:
 ```
 {
-  "Dead fox pup": 1,
+  "game:sheep-bighorn-male": 5,
 }
 ```
 > when you kill a fox pup with any axe you will earn 1 experience with axes.
