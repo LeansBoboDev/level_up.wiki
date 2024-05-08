@@ -1,6 +1,9 @@
 # Configuration
 You can check the configurations [here](https://github.com/LeandroTheDev/level_up/wiki/Configurations) and see what each configuration does, to access the configurations files you can find it in modfolder/assets/config/
 
+# Developer
+If you are a developer and want to know how to make a integration, patch or compatibility with LevelUP check the [integration & compatibility](https://github.com/LeandroTheDev/level_up/wiki/Integration-&-Compatibility) section
+
 # Earning experience
 You can earn experience just playing the game normally, breaking woods, killing creatures, mining, etc.
 
