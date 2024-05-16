@@ -9,6 +9,6 @@ Some commands for handling the LevelUP system, only players with root privileges
 - > /levelup addexperience Bow test 1000
 - /levelup reduceexperience "level" "name" "exp" => remove experience from the player
 - > /levelup reduceexperience Bow test 1000
-- /levelup resetplayerstatus "name" "optional: status type" "optional: quantity" => reset player status, used when you remove the mod and player earnes a lot of hearvest quantity or ore drops
+- /levelup resetplayerstatus "name" "optional: status type" "optional: quantity" => reset player status, used when you remove the mod and player earnes a lot of harvest quantity or ore drops
 - > /levelup resetplayerstatus test
 - > /levelup resetplayerstatus test oreDropRate 0.5
