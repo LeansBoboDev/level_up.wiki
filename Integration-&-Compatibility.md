@@ -51,7 +51,7 @@ public static void ReceiveDamage(Entity __instance, DamageSource damageSource, f
 Adding or removing harvest drops from the level up calculation you need to use the Entity stats to communicate between patches with LevelUP, actually theres 1 option for LevelUP:
 
 - LevelUP_BlockInteraction_Compatibility_ExtendHarvestDrop_SetHarvestedKnife, HarvestStart
-- > This is the additional value that harvest will receive from LevelUP calculation
+- > This is the additional/removal value that harvest will receive from LevelUP calculation
 
 Now lets create the harmony patch for the function SetHarvested in EntityBehaviorHarvestable class, this function is called every time a player harvest something
 ```csharp
