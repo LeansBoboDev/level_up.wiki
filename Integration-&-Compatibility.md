@@ -15,11 +15,13 @@ public override void Start(ICoreAPI api)
     }
 ```
 # Damage
-Adding or removing damage from the level up you need to use the Entity stats to communicate between patches with LevelUP, actually theres 2 options for LevelUP:
+Adding or removing damage from the level up calculation you need to use the Entity stats to communicate between patches with LevelUP, actually theres 2 options for LevelUP:
 - LevelUP_DamageInteraction_Compatibility_ExtendDamageStart_ReceiveDamage, DamageStart
 - > This is used to reduce damage or increase BEFORE the LevelUP levels calculation
 - LevelUP_DamageInteraction_Compatibility_ExtendDamageFinish_ReceiveDamage, DamageFinish
 - > This is used to reduce damage or increase AFTER the LevelUP levels Calculation
+
+Lets now create a HarmonyPrefix in the ReceiveDamage function from Entity class, this function is used on LevelUP to handle the damage interactions and performing increased damage
 ```csharp
 // Overwrite Damage Interaction
 [HarmonyPrefix]
@@ -43,4 +45,33 @@ public static void ReceiveDamage(Entity __instance, DamageSource damageSource, f
     __instance.Stats["LevelUP_DamageInteraction_Compatibility_ExtendDamageFinish_ReceiveDamage"].Set("DamageFinish", entityAdditionalDamage + 10, true);
   }
 }
+```
+
+# Harvest Drop
+Adding or removing harvest drops from the level up calculation you need to use the Entity stats to communicate between patches with LevelUP, actually theres 1 option for LevelUP:
+
+- LevelUP_BlockInteraction_Compatibility_ExtendHarvestDrop_SetHarvestedKnife, HarvestStart
+- > This is the additional value that harvest will receive from LevelUP calculation
+
+Now lets create the harmony patch for the function SetHarvested in EntityBehaviorHarvestable class, this function is called every time a player harvest something
+```csharp
+// Overwrite Knife Harvesting
+[HarmonyPrefix]
+[HarmonyPatch(typeof(EntityBehaviorHarvestable), "SetHarvested")]
+public static void SetHarvestedKnifeStart(EntityBehaviorHarvestable __instance, IPlayer byPlayer, float dropQuantityMultiplier = 1f)
+  {
+    // Checking if not exist any compatibility yet
+    if (byPlayer.Entity.Stats.GetBlended("LevelUP_BlockInteraction_Compatibility_ExtendHarvestDrop_SetHarvestedKnife") == 0.0f)
+    {
+      // Simple create new stats if not exist
+      byPlayer.Entity.Stats.Set("LevelUP_BlockInteraction_Compatibility_ExtendHarvestDrop_SetHarvestedKnife", "HarvestStart", dropRateIncrease, true);
+    }
+    else
+    {
+      // Some other mod has already created the compatibility, lets get the value
+      float entityDropRate = byPlayer.Entity.Stats.GetBlended("LevelUP_BlockInteraction_Compatibility_ExtendHarvestDrop_SetHarvestedKnife");
+      // We set now the variable as the: previous additional droprate from other mod plus ours new droprate
+      byPlayer.Entity.Stats.Set("LevelUP_BlockInteraction_Compatibility_ExtendHarvestDrop_SetHarvestedKnife", "HarvestStart", entityDropRate + dropRateIncrease, true);
+    }
+  }
 ```
