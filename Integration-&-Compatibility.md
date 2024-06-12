@@ -27,7 +27,7 @@ Adding or removing damage from the level up you need to use the Entity stats to 
 public static void ReceiveDamage(Entity __instance, DamageSource damageSource, float damage)
 {
   // In this line we will check if theres is no patches for LevelUP
-  if (__instance.Stats["LevelUP_DamageInteraction_Compatibility_ExtendDamageFinish_ReceiveDamage"] == null)
+  if (__instance.Stats.GetBlended("LevelUP_DamageInteraction_Compatibility_ExtendDamageFinish_ReceiveDamage") == 0.0)
   {
     // In this context no mods have added a compatibility so we can proceed to your calculation
 
