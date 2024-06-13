@@ -14,14 +14,24 @@ public override void Start(ICoreAPI api)
         api.ModLoader.Mods.Foreach((mod) => { if (mod.FileName == "LevelUP") levelUPCompatibility = true; });
     }
 ```
-# Damage
-Adding or removing damage from the level up calculation you need to use the Entity stats to communicate between patches with LevelUP, actually theres 2 options for LevelUP:
-- LevelUP_DamageInteraction_Compatibility_ExtendDamageStart_ReceiveDamage, DamageStart
+# LevelUP Calculation
+If you want to change some aspects of the LevelUP and you want to add more damage, harvest drops, you can create a harmony patch using the [HarmonyPrefix], what will happens when using the harmony prefix? you will create a function that will be called before the LevelUP calculations, so you can make all your own calculations and translate it to the LevelUP by creating a communication layer to it.
+
+[HarmonyPatch(typeof(Entity), "ReceiveDamage")]
+- LevelUP_DamageInteraction_Compatibility_ExtendDamageStart_ReceiveDamage
 - > This is used to reduce damage or increase BEFORE the LevelUP levels calculation
-- LevelUP_DamageInteraction_Compatibility_ExtendDamageFinish_ReceiveDamage, DamageFinish
+- LevelUP_DamageInteraction_Compatibility_ExtendDamageFinish_ReceiveDamage
 - > This is used to reduce damage or increase AFTER the LevelUP levels Calculation
 
-Lets now create a HarmonyPrefix in the ReceiveDamage function from Entity class, this function is used on LevelUP to handle the damage interactions and performing increased damage
+[HarmonyPatch(typeof(EntityBehaviorHarvestable), "SetHarvested")]
+- LevelUP_BlockInteraction_Compatibility_ExtendHarvestDrop_SetHarvestedKnife, HarvestStart
+- > This is the additional/removal value that harvest will receive from LevelUP calculation
+
+
+# LevelUP Calculation Example
+
+### Increasing Damage before LevelUP damage calculation
+Lets now create a HarmonyPrefix in the ReceiveDamage function from Entity class, this function is used on LevelUP to handle the damage interactions and performing increased damage, in this example every time a player does or receive damage it will be increased by 10
 ```csharp
 // Overwrite Damage Interaction
 [HarmonyPrefix]
@@ -42,15 +52,10 @@ public static void ReceiveDamage(Entity __instance, DamageSource damageSource, f
             __instance.Attributes.SetFloat("LevelUP_DamageInteraction_Compatibility_ExtendDamageStart_ReceiveDamage", entityAdditionalDamage + 10);
         }
 }
-```
 
-# Harvest Drop
-Adding or removing harvest drops from the level up calculation you need to use the Entity stats to communicate between patches with LevelUP, actually theres 1 option for LevelUP:
+### Increasing Harvest drop rate
 
-- LevelUP_BlockInteraction_Compatibility_ExtendHarvestDrop_SetHarvestedKnife, HarvestStart
-- > This is the additional/removal value that harvest will receive from LevelUP calculation
-
-Now lets create the harmony patch for the function SetHarvested in EntityBehaviorHarvestable class, this function is called every time a player harvest something
+Now lets create the harmony patch for the function SetHarvested in EntityBehaviorHarvestable class, this function is called every time a player harvest something, in this example everytime a player harvest something it is increased by 2 (300%)
 ```csharp
 // Overwrite Knife Harvesting
 [HarmonyPrefix]
