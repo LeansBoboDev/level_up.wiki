@@ -52,6 +52,7 @@ public static void ReceiveDamage(Entity __instance, DamageSource damageSource, f
             __instance.Attributes.SetFloat("LevelUP_DamageInteraction_Compatibility_ExtendDamageStart_ReceiveDamage", entityAdditionalDamage + 10);
         }
 }
+```
 
 ### Increasing Harvest drop rate
 
