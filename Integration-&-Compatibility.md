@@ -38,7 +38,7 @@ If you want to change some aspects of the LevelUP and you want to add more damag
 ### Player Standalones
 This is persistent values and it dynamic used in LevelUP
 - LevelUP_Server_Instance_ExperienceMultiplier_IncreaseExp
-- > Increase the global experience from the player
+- > Increase the global experience earned from the player
 
 # LevelUP Calculation Example
 
