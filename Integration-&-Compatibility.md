@@ -28,22 +28,19 @@ Lets now create a HarmonyPrefix in the ReceiveDamage function from Entity class,
 [HarmonyPatch(typeof(Entity), "ReceiveDamage")]
 public static void ReceiveDamage(Entity __instance, DamageSource damageSource, float damage)
 {
-  // In this line we will check if theres is no patches for LevelUP
-  if (__instance.Stats.GetBlended("LevelUP_DamageInteraction_Compatibility_ExtendDamageFinish_ReceiveDamage") == 0.0f)
-  {
-    // In this context no mods have added a compatibility so we can proceed to your calculation
-
-    // In this example we are adding 10 damage to the final calculation of LevelUP, also we can use -10 to reduce 10 damage of calculation
-    __instance.Stats.Set("LevelUP_DamageInteraction_Compatibility_ExtendDamageFinish_ReceiveDamage", "DamageFinish", 10, true);
-  }
-  // Otherwises theres already a patch for the LevelUP
-  else
-  {
-    // In this case we get the actual value from other mods
-    float entityAdditionalDamage = __instance.Stats.GetBlended("LevelUP_DamageInteraction_Compatibility_ExtendDamageFinish_ReceiveDamage");
-    // Now we are setting again with the old value from other mod plus your value 10
-    __instance.Stats["LevelUP_DamageInteraction_Compatibility_ExtendDamageFinish_ReceiveDamage"].Set("DamageFinish", entityAdditionalDamage + 10, true);
-  }
+        // Check for compatibilities
+        if (__instance.Attributes.GetFloat("LevelUP_DamageInteraction_Compatibility_ExtendDamageStart_ReceiveDamage") == 0.0f)
+        {
+            // Simple create new stats if not exist
+            __instance.Attributes.SetFloat("LevelUP_DamageInteraction_Compatibility_ExtendDamageStart_ReceiveDamage", 10);
+        }
+        else
+        {
+            // Some other mod has already created the compatibility, lets get the value
+            float entityAdditionalDamage = __instance.Attributes.GetFloat("LevelUP_DamageInteraction_Compatibility_ExtendDamageStart_ReceiveDamage");
+            // We set now the variable as the: previous additional damage from other mod plus ours new damage
+            __instance.Attributes.SetFloat("LevelUP_DamageInteraction_Compatibility_ExtendDamageStart_ReceiveDamage", entityAdditionalDamage + 10);
+        }
 }
 ```
 
@@ -60,18 +57,25 @@ Now lets create the harmony patch for the function SetHarvested in EntityBehavio
 [HarmonyPatch(typeof(EntityBehaviorHarvestable), "SetHarvested")]
 public static void SetHarvestedKnifeStart(EntityBehaviorHarvestable __instance, IPlayer byPlayer, float dropQuantityMultiplier = 1f)
   {
-    // Checking if not exist any compatibility yet
-    if (byPlayer.Entity.Stats.GetBlended("LevelUP_BlockInteraction_Compatibility_ExtendHarvestDrop_SetHarvestedKnife") == 0.0f)
-    {
-      // Simple create new stats if not exist
-      byPlayer.Entity.Stats.Set("LevelUP_BlockInteraction_Compatibility_ExtendHarvestDrop_SetHarvestedKnife", "HarvestStart", dropRateIncrease, true);
-    }
-    else
-    {
-      // Some other mod has already created the compatibility, lets get the value
-      float entityDropRate = byPlayer.Entity.Stats.GetBlended("LevelUP_BlockInteraction_Compatibility_ExtendHarvestDrop_SetHarvestedKnife");
-      // We set now the variable as the: previous additional droprate from other mod plus ours new droprate
-      byPlayer.Entity.Stats.Set("LevelUP_BlockInteraction_Compatibility_ExtendHarvestDrop_SetHarvestedKnife", "HarvestStart", entityDropRate + dropRateIncrease, true);
+        // Check if player exist
+        if (byPlayer != null) return;
+
+        // Get the final droprate
+        float dropRateIncrease = 2f;
+
+        // Checking if not exist any compatibility yet
+        if (byPlayer.Entity.Attributes.GetFloat("LevelUP_BlockInteraction_Compatibility_ExtendHarvestDrop_SetHarvestedKnife") == 0f)
+        {
+            // Simple create new stats if not exist
+            byPlayer.Entity.Attributes.SetFloat("LevelUP_BlockInteraction_Compatibility_ExtendHarvestDrop_SetHarvestedKnife", dropRateIncrease);
+        }
+        else
+        {
+            // Some other mod has already created the compatibility, lets get the value
+            float entityDropRate = byPlayer.Entity.Attributes.GetFloat("LevelUP_BlockInteraction_Compatibility_ExtendHarvestDrop_SetHarvestedKnife");
+            // We set now the variable as the: previous additional droprate from other mod plus ours new droprate
+            byPlayer.Entity.Attributes.SetFloat("LevelUP_BlockInteraction_Compatibility_ExtendHarvestDrop_SetHarvestedKnife", entityDropRate + dropRateIncrease);
+        }
     }
   }
 ```
