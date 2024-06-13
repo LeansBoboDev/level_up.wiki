@@ -17,15 +17,23 @@ public override void Start(ICoreAPI api)
 # LevelUP Calculation
 If you want to change some aspects of the LevelUP and you want to add more damage, harvest drops, you can create a harmony patch using the [HarmonyPrefix], what will happens when using the harmony prefix? you will create a function that will be called before the LevelUP calculations, so you can make all your own calculations and translate it to the LevelUP by creating a communication layer to it.
 
-[HarmonyPatch(typeof(Entity), "ReceiveDamage")]
-- LevelUP_DamageInteraction_Compatibility_ExtendDamageStart_ReceiveDamage
+[HarmonyPatch(typeof(Entity), "ReceiveDamage")] -> Entity Instance
+- LevelUP_DamageInteraction_Compatibility_ExtendDamageStart_ReceiveDamage -> float
 - > This is used to reduce damage or increase BEFORE the LevelUP levels calculation
-- LevelUP_DamageInteraction_Compatibility_ExtendDamageFinish_ReceiveDamage
+- LevelUP_DamageInteraction_Compatibility_ExtendDamageFinish_ReceiveDamage -> float
 - > This is used to reduce damage or increase AFTER the LevelUP levels Calculation
 
-[HarmonyPatch(typeof(EntityBehaviorHarvestable), "SetHarvested")]
-- LevelUP_BlockInteraction_Compatibility_ExtendHarvestDrop_SetHarvestedKnife, HarvestStart
-- > This is the additional/removal value that harvest will receive from LevelUP calculation
+[HarmonyPatch(typeof(EntityBehaviorHarvestable), "SetHarvested")] -> IPlayer parameter
+- LevelUP_BlockInteraction_Compatibility_ExtendHarvestDrop_SetHarvestedKnife -> float
+- > Additional/Removal value that harvest will receive from LevelUP calculation
+
+[HarmonyPatch(typeof(BlockBehavior), "GetMiningSpeedModifier")] -> IPlayer parameter
+- LevelUP_BlockBreak_ExtendMiningSpeed_GetMiningSpeedModifier -> float
+- > Increase the mining speed
+
+[HarmonyPatch(typeof(BlockCrop), "GetDrops")] -> IPlayer parameter
+- LevelUP_BlockBreak_ExtendCropDrops_GetDrops -> int
+- > Add/Remove crops from the dropped stacksize
 
 
 # LevelUP Calculation Example
