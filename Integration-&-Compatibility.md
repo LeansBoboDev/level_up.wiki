@@ -97,3 +97,12 @@ public static void SetHarvestedKnifeStart(EntityBehaviorHarvestable __instance, 
     }
   }
 ```
+
+### Player Global Experience
+This will multiply the experience earned by 10x
+```
+private void PlayerJoin(IServerPlayer player)
+    {
+       player.Entity.Attributes.SetFloat("LevelUP_Server_Instance_ExperienceMultiplier_IncreaseExp", 10f);
+    }
+```
