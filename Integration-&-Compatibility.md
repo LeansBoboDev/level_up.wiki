@@ -22,6 +22,11 @@ If you want to change some aspects of the LevelUP and you want to add more damag
 - > This is used to reduce damage or increase BEFORE the LevelUP levels calculation
 - LevelUP_DamageInteraction_Compatibility_ExtendDamageFinish_ReceiveDamage -> float
 - > This is used to reduce damage or increase AFTER the LevelUP levels Calculation
+- LevelUP_DamageInteraction_Compatibility_MultiplyDamageStart_ReceiveDamage -> float
+- > This is used to Multiply the damage BEFORE the LevelUP levels Calculation
+- LevelUP_DamageInteraction_Compatibility_MultiplyDamageFinish_ReceiveDamage -> float
+- > This is used to Multiply the damage AFTER the LevelUP levels Calculation
+
 
 [HarmonyPatch(typeof(EntityBehaviorHarvestable), "SetHarvested")] -> IPlayer parameter
 - LevelUP_BlockInteraction_Compatibility_ExtendHarvestDrop_SetHarvestedKnife -> float
