@@ -1,3 +1,6 @@
+# INFO
+I am still working on integration and compatibility please be patient, every information in this section can be changed
+
 # About
 In this section you will know how to make integration with level up mod with your own mod, most of levelup is made with [harmony](https://wiki.vintagestory.at/index.php/Modding:Monkey_patching), its highly recomended that you know what it is, in resume harmony is a ingame function patcher to overwrite/change native functions.
 
