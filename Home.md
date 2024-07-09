@@ -1,11 +1,13 @@
 # Configuration
-You can check the configurations [here](https://github.com/LeandroTheDev/level_up/wiki/Configurations) and see what each configuration does, to access the configurations files you can find it in modfolder/assets/config/
+You can check the configurations [here](https://github.com/LeandroTheDev/level_up/wiki/Configurations) and see what each configuration does, to access the configurations files you can find it in VintagestoryDatapath/ModConfig/LevelUP
 
 # Developer
 If you are a developer and want to know how to make a integration, patch or compatibility with LevelUP check the [integration & compatibility](https://github.com/LeandroTheDev/level_up/wiki/Integration-&-Compatibility) section
 
 # Earning experience
 You can earn experience just playing the game normally, breaking woods, killing creatures, mining, etc.
+
+Some classes can have increased experience in some levels, you can check [here](https://github.com/LeandroTheDev/level_up/tree/main/LevelUP/assets/levelup/config/classexp) the configurations for each class in vanilla
 
 ### Hunter
 Increases all types of damages you deal in others creatures and players, you can earn it by killing entities, the type of entity should give you more experience, the stronger the entitity more experiency you will earn
