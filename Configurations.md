@@ -10,7 +10,7 @@ entityexp folder stores all tools levels that the player will earn by killing en
 # Level Stats
 levelstats folders stores all others data about the level system, and for each level have specific configurations to be set, in this example consider changing the ``level`` to the level type you want to chance for example => ``levelEXPPerHit`` = ``axeEXPPerHit``
 
-- levelEXPPerHit => experience earned by hitting any entitie with that tool
+- levelEXPPerHit => experience earned by hitting any entity with that tool
 - levelEXPPerBreaking => experience earned by breaking things with that tool
 - levelEXPPerTreeBreaking => experience earned by chopping things with that tool
 - levelEXPPerLevelBase => the base experience calculation for levels
