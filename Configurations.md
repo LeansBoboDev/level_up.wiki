@@ -82,4 +82,4 @@ base.json is the main configuration for the level up, here you can change a wide
 - enableExtendedLog => disable or enable the extended logs, used when you find some bug and you need to post some [issue](https://github.com/LeandroTheDev/level_up/issues)
 
 # Class EXP
-Stores all the classes from the game, by default comes with the vanilla classes, you can create classes by copying one and changing the name to the new class id
+Stores all the classes from the game, with this folder you can manipulate how the class will receive experience in levelup, by default comes with the vanilla classes, you can create classes by copying one and changing the name to the new class id
