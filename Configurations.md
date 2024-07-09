@@ -75,5 +75,8 @@ base.json is the main configuration for the level up, here you can change a wide
 - enableDurabilityMechanic => enable or disable the chance for not losing durability based in level tool
 - enableLevel... => enable or disable the functionalities for that level
 - cookingFirePitOverflow => if some recipe is missing or 100 players in the server cooking at the same time can cause a firepit overflow, this variavel will stop the cooking experience function to not crash the server, but all experience and new cooking stats will be lost, normally the error for "Cooking overflowed" is cause by a missing cooking recipe in cookingpots.json or cookingsingle.json, when this happens a log will appear indicating the recipe missing.
+- minimumEXPEarned => this is the minimum experience a class can earn from any action
 - disableServerChannel => disable the channel for client communicating with the server, this is totally necessary for single player and LAN but not necessary for dedicated servers, if you have the server channel enabled on your dedicated server a malicious player who knows programming well can send messages to increase his experience
+- enableLevelUpChatMessages => when the player level up he receives a message in the chat indicating the level, false for disabling
+- enableLevelUpExperienceServerLog => all experience earned by the players will be logged in server terminal or server-main.txt in logs folder
 - enableExtendedLog => disable or enable the extended logs, used when you find some bug and you need to post some [issue](https://github.com/LeandroTheDev/level_up/issues)
