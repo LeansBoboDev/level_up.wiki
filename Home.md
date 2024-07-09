@@ -1,6 +1,12 @@
 # Configuration
 You can check the configurations [here](https://github.com/LeandroTheDev/level_up/wiki/Configurations) and see what each configuration does, to access the configurations files you can find it in VintagestoryDatapath/ModConfig/LevelUP
 
+Changing the configurations in root mod folder will change the default configurations files when generating a server or config files in singleplayer, if the configurations files is already generated it will do nothing
+
+Resetting the class configuration, delete all files from the ``ModConfig/LevelUP/classexp/`` will not regenerate the files, to regenerate the files you need to remove the ``classexp`` folder and relaunch the world
+
+Adding new class to the ``classexp`` just copy one of the files that already exist and change the name to ``myclassidclass.json`` -> ``commonerclass.json``
+
 # Developer
 If you are a developer and want to know how to make a integration, patch or compatibility with LevelUP check the [integration & compatibility](https://github.com/LeandroTheDev/level_up/wiki/Integration-&-Compatibility) section
 
