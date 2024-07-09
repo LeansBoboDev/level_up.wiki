@@ -80,3 +80,6 @@ base.json is the main configuration for the level up, here you can change a wide
 - enableLevelUpChatMessages => when the player level up he receives a message in the chat indicating the level, false for disabling
 - enableLevelUpExperienceServerLog => all experience earned by the players will be logged in server terminal or server-main.txt in logs folder
 - enableExtendedLog => disable or enable the extended logs, used when you find some bug and you need to post some [issue](https://github.com/LeandroTheDev/level_up/issues)
+
+# Class EXP
+Stores all the classes from the game, by default comes with the vanilla classes, you can create classes by copying one and changing the name to the new class id
