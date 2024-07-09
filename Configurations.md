@@ -1,11 +1,5 @@
 # Entity EXP
-entityexp folder stores all tools levels that the player will earn by killing entity with the tool, for example the axe.json file stores all entities and experience that axe will earn by killing that entities:
-```
-{
-  "game:sheep-bighorn-male": 5,
-}
-```
-> when you kill a Bighorn Sheep with any axe you will earn 5 experience with axes.
+entityexp folder stores all tools levels that the player will earn by killing entity with the tool, for example the axe.json file stores all entities and experience that axe will earn by killing that entities
 
 # Level Stats
 levelstats folders stores all others data about the level system, and for each level have specific configurations to be set, in this example consider changing the ``level`` to the level type you want to chance for example => ``levelEXPPerHit`` = ``axeEXPPerHit``
