@@ -36,11 +36,17 @@ Mining ores and stones will increase the pickaxe experience, with good levels yo
 ### Shovel
 Digging soils and derivateds will increase the shovel experience, the mining speed and the damage, you also earn by dealing damage with shovels.
 
+### Hand
+Increase the unnarmed attacks damage, earn experience by hitting with your hands
+
 ### Farming
 Increase the drop rate from crops, you will earn experience by harvest crops in the final stage or penultimate stage, but be aware the penultimate will have the experience decreased, you can still earn experience by tilling soils.
 
 ### Cooking
 Earn more servings quantity and more fresh days when cooking, earn experience by simple cooking in firepit.
+
+### Panning
+Reduce the chance to not get loot when panning and increase the loot quantity when panning, earn experience by panning
 
 ### Vitality
 Increase the player health and regeneration by getting damaged.
