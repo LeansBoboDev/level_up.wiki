@@ -1,6 +1,3 @@
-# Entity EXP
-entityexp folder stores all tools levels that the player will earn by killing entity with the tool, for example the axe.json file stores all entities and experience that axe will earn by killing that entities
-
 # Level Stats
 levelstats folders stores all others data about the level system, and for each level have specific configurations to be set, in this example consider changing the ``level`` to the level type you want to chance for example => ``levelEXPPerHit`` = ``axeEXPPerHit``
 
@@ -34,6 +31,10 @@ levelstats folders stores all others data about the level system, and for each l
 - levelBaseHPRegen => base character health regeneration
 - levelHPIncreasePerLevel => every level increase this amount of health
 - levelHPRegenIncreasePerLevel => every level increase this amount of health regeneration
+- levelBaseSmithRetrieveChance => chance to obtain the nugget again when splitting
+- levelSmithRetrieveChancePerLevel => increase the chance to obtain the nugget when splitting every level
+- levelSmithRetrieveEveryLevelReduceChance => every this level will reduce the chance increaser from levelSmithRetrieveChancePerLevel, making it more difficulty over levels
+- levelSmithRetrieveReduceChanceForEveryLevel => the amount of chance that will be reduced in levelSmithRetrieveEveryLevelReduceChance
 - levelBaseSmithAnimationSpeed => increase the base animation speed for smithing in anvil
 - levelIncreaseSmithAnimationSpeedPerLevel => increase every level the levelBaseSmithAnimationSpeed
 - levelBaseChanceToDouble => base chance for duplicating incomings results
@@ -62,10 +63,18 @@ Cooking pots and single cookings works in differents ways so is necessary to not
 ### Armors
 levelarmoritems.json stores all armors for that level and the resistance multiply.
 
+### Hammers
+hammersmiths.json stores the ingots that will retrieve the nugget when splitting the ingot with the hammer
+
+# Entity EXP
+entityexp folder stores all tools levels that the player will earn by killing entity with the tool, for example the axe.json file stores all entities and experience that axe will earn by killing that entities
+
 # Base
 base.json is the main configuration for the level up, here you can change a wider range of settings
 - enableHardcore => enable or disable losing experience when the player dies
 - hardcoreLosePercentage => the percentage that the player will CONTINUE with, for example you have 100 experience and you want to lose only 20% of it, you need to use the ``0.8``, 50% use the ``0.5``, 80% use the ``0.2``
+- hardcorePenaltyDelayInWorldSeconds -> Amount of seconds (ingame seconds) to the player not lose experience when dying again
+- hardcoreMessageWhenDying -> Should appear a death message indicating the experience lost when die?
 - enableDurabilityMechanic => enable or disable the chance for not losing durability based in level tool
 - enableLevel... => enable or disable the functionalities for that level
 - cookingFirePitOverflow => if some recipe is missing or 100 players in the server cooking at the same time can cause a firepit overflow, this variavel will stop the cooking experience function to not crash the server, but all experience and new cooking stats will be lost, normally the error for "Cooking overflowed" is cause by a missing cooking recipe in cookingpots.json or cookingsingle.json, when this happens a log will appear indicating the recipe missing.
