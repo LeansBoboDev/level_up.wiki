@@ -12,11 +12,21 @@ A complety example of compatibility with LevelUP is in the RPGDifficulty mod on 
 To check if the LevelUP is present in the server/game context is quitly simple, what you need is just make a foreach in all mods presents in api and check if the "LevelUP" mod exist
 ```csharp
 public override void Start(ICoreAPI api)
-    {
+{
         bool levelUPCompatibility = false;
         api.ModLoader.Mods.Foreach((mod) => { if (mod.FileName == "LevelUP") levelUPCompatibility = true; });
-    }
+}
 ```
+
+# Load order
+By default the levelup tries to be the last mod to be loaded, but if you are creating any integration you probably want to execute your functions before the levelup, so ensure your mod is less than 1 in the load order
+```cs
+public override double ExecuteOrder()
+{
+        return 0.5;
+}
+```
+
 # LevelUP Calculation
 If you want to change some aspects of the LevelUP and you want to add more damage, harvest drops, you can create a harmony patch using the [HarmonyPrefix], what will happens when using the harmony prefix? you will create a function that will be called before the LevelUP calculations, so you can make all your own calculations and translate it to the LevelUP by creating a communication layer to it.
 
