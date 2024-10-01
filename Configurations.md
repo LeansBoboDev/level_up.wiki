@@ -48,6 +48,17 @@ levelstats folders stores all others data about the level system, and for each l
 - levelArmorEXPIncreaseByAmountDamage => multiply levelArmorEXPPerReceiveHit earned for every levelArmorEXPIncreaseByAmountDamage
 - levelBaseReduction => base reduction for incoming damage received using this type of tool
 - levelIncrementReductionPerLevel => amount of reduction reduced every player level
+- levelBaseSaturationHoursMultiply => base saturation of cooking foods
+- levelSaturationHoursMultiplyPerLevel => how much saturation will be increased every level for each cooking
+- levelBaseFreshHoursMultiply => base hours for rooting the food
+- levelFreshHoursMultiplyPerLevel => how much the fresh hours will be increased every level for each cooking
+- levelBaseChanceToIncreaseServings => base chance to increase the servings for cooking pots
+- levelIncrementChanceToIncreaseServings => every level will increment this chance to earn any additional servings
+- levelEveryChanceToIncreaseServingsReduceChance => every this amount of actual chance will decrease the chance earned by levelIncrementChanceToIncreaseServings
+- levelChanceToIncreaseServingsReducerTotal => the actual chance to reduce every levelEveryChanceToIncreaseServingsReduceChance
+- levelBaseRollsChanceToIncreaseServings => base max chance to increase a servings, 1 means you can increase 1 total servings
+- levelEarnRollsChanceToIncreaseServingsEveryLevel => every this level will increase the max servings by levelEarnRollsChanceToIncreaseServingsQuantity
+- levelEarnRollsChanceToIncreaseServingsQuantity => the actual quantity to increase every levelEarnRollsChanceToIncreaseServingsEveryLevel 
 
 ### Farming crops
 farmingcrops.json stores the crops that you will earn experience by breaking, if you add a block code id you will earn farming experience by breaking it.
