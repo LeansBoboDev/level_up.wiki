@@ -12,3 +12,5 @@ Some commands for handling the LevelUP system, only players with root privileges
 - /levelup resetplayerstatus "name" "optional: status type" "optional: quantity" => reset player status, used when you remove the mod and player earnes a lot of harvest quantity or ore drops
 - > /levelup resetplayerstatus test
 - > /levelup resetplayerstatus test oreDropRate 0.5
+- /levelup ressetplayerlevels "name" => reset all player levels to 0
+- > /levelup resetplayerlevels test
