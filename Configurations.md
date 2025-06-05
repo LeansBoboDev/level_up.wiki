@@ -10,10 +10,6 @@ levelstats folders stores all others data about the level system, and for each l
 - levelIncrementDamagePerLevel => the percentage increasing the damage of that tool each level the player have
 - levelBaseMiningSpeed => base mining speed for that tool, only applies in the blocks that tools breaks
 - levelIncrementMiningSpeedMultiplyPerLevel => the percentage increasing the mining speed for that tool
-- levelBaseDurabilityRestoreChance => base chance for using the tool and not losing the durability
-- levelDurabilityRestoreChancePerLevel => chance increased for not losing the durability per level
-- levelDurabilityRestoreEveryLevelReduceChance => each level that will reduce the chance earned by levels, for example: until level 5 you earn 2.0, but after level 5 you are earning only 1.5 chances.
-- levelDurabilityRestoreReduceChanceForEveryLevel => the actual chance that will be reduced after levelDurabilityRestoreEveryLevelReduceChance
 - levelBaseChanceToNotLoseArrow => base chance to not losing the arrow when shotting to entity
 - levelChanceToNotLoseArrowBaseIncreasePerLevel => how much chance you will earn per level to not lose the arrow when shotting
 - levelChanceToNotLoseArrowReduceIncreaseEveryLevel => each level that will reduce the chance earned by levels, for example: until level 5 you earn 2.0, but after level 5 you are earning only 1.5 chances.
@@ -35,8 +31,6 @@ levelstats folders stores all others data about the level system, and for each l
 - levelSmithRetrieveChancePerLevel => increase the chance to obtain the nugget when splitting every level
 - levelSmithRetrieveEveryLevelReduceChance => every this level will reduce the chance increaser from levelSmithRetrieveChancePerLevel, making it more difficulty over levels
 - levelSmithRetrieveReduceChanceForEveryLevel => the amount of chance that will be reduced in levelSmithRetrieveEveryLevelReduceChance
-- levelBaseSmithAnimationSpeed => increase the base animation speed for smithing in anvil
-- levelIncreaseSmithAnimationSpeedPerLevel => increase every level the levelBaseSmithAnimationSpeed
 - levelBaseChanceToDouble => base chance for duplicating incomings results
 - levelIncreaseChanceToDoublePerLevel => the base amount for increasing the levelBaseChanceToDouble every level
 - levelIncreaseChanceToDoublePerLevelReducerPerLevel => every this level will reduce the levelIncreaseChanceToDoublePerLevel amount
@@ -48,8 +42,6 @@ levelstats folders stores all others data about the level system, and for each l
 - levelArmorEXPIncreaseByAmountDamage => multiply levelArmorEXPPerReceiveHit earned for every levelArmorEXPIncreaseByAmountDamage
 - levelBaseReduction => base reduction for incoming damage received using this type of tool
 - levelIncrementReductionPerLevel => amount of reduction reduced every player level
-- levelBaseSaturationHoursMultiply => base saturation of cooking foods
-- levelSaturationHoursMultiplyPerLevel => how much saturation will be increased every level for each cooking
 - levelBaseFreshHoursMultiply => base hours for rooting the food
 - levelFreshHoursMultiplyPerLevel => how much the fresh hours will be increased every level for each cooking
 - levelBaseChanceToIncreaseServings => base chance to increase the servings for cooking pots
@@ -76,6 +68,9 @@ levelarmoritems.json stores all armors for that level and the resistance multipl
 
 ### Hammers
 hammersmiths.json stores the ingots that will retrieve the nugget when splitting the ingot with the hammer
+
+### Smithing
+smithingcrafts.json stores the items code to earn smithing experience when crafting
 
 # Entity EXP
 entityexp folder stores all tools levels that the player will earn by killing entity with the tool, for example the axe.json file stores all entities and experience that axe will earn by killing that entities
