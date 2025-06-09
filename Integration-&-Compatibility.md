@@ -1,1 +1,21 @@
-# To Do
+## Introduction
+In this section there will be explanations of the classes, events and examples available for you to integrate your mod with LevelUP
+
+### LevelUP.ExperienceEvents
+- OnExperienceIncrease
+- > Player receive experience, ``amount`` is a reference you can modify it to increase or decrease the quantity received
+- OnExperienceSubIncrease
+- > Player receive sub experience, ``amount`` is a reference you can modify it to increase or decrease the quantity received
+- OnExperienceReduced
+- > Player losed experience, ``amount`` is a reference you can modify it to increase or decrease the quantity received
+
+### LevelUP.Experience
+- GetExperience
+- > Returns the player experience from a level type
+- GetSubExperience
+- > Returns the player sub experience from a level type and sub level type
+
+### Level Calculations
+You can access all levelup calculation by using the class LevelUP.Configuration
+
+# Examples
