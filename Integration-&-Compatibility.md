@@ -19,3 +19,15 @@ In this section there will be explanations of the classes, events and examples a
 You can access all levelup calculation by using the class LevelUP.Configuration
 
 # Examples
+- ``Force reduce all experience``
+```cs
+public override void StartServerSide(ICoreServerAPI api)
+{
+    LevelUP.ExperienceEvents.OnExperienceIncrease += LevelUPOnExperienceIncreased;
+}
+
+private void LevelUPOnExperienceIncreased(IPlayer player, string type, ref ulong amount)
+{
+    amount = (ulong)Math.Round(amount * 0.5);
+}
+```
