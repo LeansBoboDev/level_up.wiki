@@ -3,6 +3,8 @@ In this section there will be explanations of the classes, events and examples a
 
 LevelUP works mostly on server side, and all events should be running on the ``EnumAppSide.Server``, for security porpuses
 
+Functions will generally have a reference number, so you can easily change and modify the numbers as you wish
+
 ### LevelUP.ExperienceEvents
 - OnExperienceIncrease
 - > Player receive experience, ``amount`` is a reference you can modify it to increase or decrease the quantity received
