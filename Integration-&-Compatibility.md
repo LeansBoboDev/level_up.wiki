@@ -75,10 +75,10 @@ private void LevelUPOnExperienceIncreased(IPlayer player, string type, ref ulong
 ```cs
 public override void StartServerSide(ICoreServerAPI api)
 {
-    LevelUP.Server.ExperienceEvents.OnLevelUp += LevelUPOnLeveldUp;
+    LevelUP.Server.ExperienceEvents.OnLevelUp += LevelUPOnLevelUp;
 }
 
-private void LevelUPOnLeveldUp(IPlayer player, string type, ulong exp, int level)
+private void LevelUPOnLevelUp(IPlayer player, string type, ulong exp, int level)
 {
     if (player is IServerPlayer serverPlayer)
     {
