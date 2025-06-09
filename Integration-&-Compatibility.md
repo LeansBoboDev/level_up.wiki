@@ -5,6 +5,17 @@ LevelUP works mostly on server side, and all events should be running on the ``E
 
 Functions will generally have a reference number, so you can easily change and modify the numbers as you wish
 
+``Starting:`` Create your own mod and import the ``LevelUP.dll`` in the mod csproj
+```xml
+<ItemGroup>
+    <Reference Include="LevelUP">
+      <HintPath>$(VINTAGE_STORY)/Mods/LevelUP/LevelUP.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+```
+Now you have access to the LevelUP Events, check below
+
 ### LevelUP.Server.ExperienceEvents
 - OnExperienceIncrease
 - > Player receive experience, ``amount`` is a reference you can modify it to increase or decrease the quantity received
