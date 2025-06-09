@@ -8,6 +8,8 @@ In this section there will be explanations of the classes, events and examples a
 - > Player receive sub experience, ``amount`` is a reference you can modify it to increase or decrease the quantity received
 - OnExperienceReduced
 - > Player losed experience, ``amount`` is a reference you can modify it to increase or decrease the quantity received
+- OnLevelUp
+- > Player leveled up
 
 ### LevelUP.Experience
 - GetExperience
