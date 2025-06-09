@@ -1,6 +1,8 @@
 ## Introduction
 In this section there will be explanations of the classes, events and examples available for you to integrate your mod with LevelUP
 
+LevelUP works mostly on server side, and all events should be running on the ``EnumAppSide.Server``, for security porpuses
+
 ### LevelUP.ExperienceEvents
 - OnExperienceIncrease
 - > Player receive experience, ``amount`` is a reference you can modify it to increase or decrease the quantity received
