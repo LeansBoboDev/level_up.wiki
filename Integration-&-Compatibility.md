@@ -25,7 +25,7 @@ LevelUP works mostly on server side, and all events should be running on the ``E
 - OnPlayerReceiveDamageStart
 - > Player receive damage (before levelup calculation, does not include equipped armors)
 - OnPlayerReceiveDamageFinish
-- > Player receive damage (after levelup calculations, inclues equipped armors, but can be null if the damage does not belong to a entity)
+- > Player receive damage (after levelup calculations, includes equipped armors, but can be null if the damage does not belong to a entity)
 
 ### LevelUP.Experience
 - GetExperience
