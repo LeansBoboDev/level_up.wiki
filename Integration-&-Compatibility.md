@@ -86,3 +86,18 @@ private void LevelUPOnLevelUp(IPlayer player, string type, ulong exp, int level)
     }
 }
 ```
+- ``Shenanigans cannot do melee damage``
+```cs
+public override void StartServerSide(ICoreServerAPI api)
+{
+    LevelUP.Server.ExperienceEvents.OnLevelUp += LevelUPOnLevelUp;
+}
+
+private void LevelUPOnPlayerMeleeDoDamageFinish(IPlayer player, DamageSource damageSource, ref float damage)
+{
+    if (player.PlayerName == "Shenanigans")
+    {
+        damage = 0;
+    }
+}
+```
