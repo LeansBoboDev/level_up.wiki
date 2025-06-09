@@ -18,6 +18,10 @@ LevelUP works mostly on server side, and all events should be running on the ``E
 - > Player do damage with meele weapon (before levelup calculations)
 - OnPlayerMeleeDoDamageFinish
 - > Player do damage with meele weapon (after levelup calculations)
+- OnPlayerRangedDoDamageStart
+- > Player do damage with ranged weapon (before levelup calculations)
+- OnPlayerRangedDoDamageFinish
+- > Player do damage with ranged weapon (after levelup calculations)
 
 ### LevelUP.Experience
 - GetExperience
