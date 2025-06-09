@@ -13,6 +13,12 @@ LevelUP works mostly on server side, and all events should be running on the ``E
 - OnLevelUp
 - > Player leveled up
 
+### LevelUP.OverwriteDamageInteractionEvents
+- OnPlayerMeleeDoDamageStart
+- > Player do damage with meele weapon (before levelup calculations)
+- OnPlayerMeleeDoDamageFinish
+- > Player do damage with meele weapon (after levelup calculations)
+
 ### LevelUP.Experience
 - GetExperience
 - > Returns the player experience from a level type
