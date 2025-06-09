@@ -90,7 +90,7 @@ private void LevelUPOnLevelUp(IPlayer player, string type, ulong exp, int level)
 ```cs
 public override void StartServerSide(ICoreServerAPI api)
 {
-    LevelUP.Server.ExperienceEvents.OnLevelUp += LevelUPOnLevelUp;
+    LevelUP.Shared.OverwriteDamageInteractionEvents.OnPlayerMeleeDoDamageFinish += LevelUPOnPlayerMeleeDoDamageFinish
 }
 
 private void LevelUPOnPlayerMeleeDoDamageFinish(IPlayer player, DamageSource damageSource, ref float damage)
