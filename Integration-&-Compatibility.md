@@ -27,7 +27,7 @@ LevelUP works mostly on server side, and all events should be running on the ``E
 - OnPlayerReceiveDamageFinish
 - > Player receive damage (after levelup calculations, includes equipped armors, but can be null if the damage does not belong to a entity)
 - OnBowDropChanceRefresh
-- > Player aiming status refreshed
+- > Player arrow drop chance refreshed
 
 ### LevelUP.Experience
 - GetExperience
