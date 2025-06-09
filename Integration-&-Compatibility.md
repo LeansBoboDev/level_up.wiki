@@ -34,6 +34,10 @@ Functions will generally have a reference number, so you can easily change and m
 - > Player bow aiming refreshed
 - OnSpearAimingRefresh
 - > Player spear aiming refreshed
+- OnPlayerShieldReceiveDamageStart
+- > Player receive damage using shield (before levelup calculation)
+- OnPlayerShieldReceiveDamageFinish
+- > Player receive damage using shield (after levelup calculation)
 
 ### LevelUP.Experience
 - GetExperience
