@@ -5,7 +5,7 @@ LevelUP works mostly on server side, and all events should be running on the ``E
 
 Functions will generally have a reference number, so you can easily change and modify the numbers as you wish
 
-### LevelUP.ExperienceEvents
+### LevelUP.Server.ExperienceEvents
 - OnExperienceIncrease
 - > Player receive experience, ``amount`` is a reference you can modify it to increase or decrease the quantity received
 - OnExperienceSubIncrease
@@ -15,7 +15,7 @@ Functions will generally have a reference number, so you can easily change and m
 - OnLevelUp
 - > Player leveled up
 
-### LevelUP.OverwriteDamageInteractionEvents
+### LevelUP.Shared.OverwriteDamageInteractionEvents
 - OnPlayerMeleeDoDamageStart
 - > Player do damage with meele weapon (before levelup calculations)
 - OnPlayerMeleeDoDamageFinish
@@ -39,13 +39,13 @@ Functions will generally have a reference number, so you can easily change and m
 - OnPlayerShieldReceiveDamageFinish
 - > Player receive damage using shield (after levelup calculation)
 
-### LevelUP.OverwriteBlockInteractionEvents
+### LevelUP.Shared.OverwriteBlockInteractionEvents
 To do
 
-### LevelUP.OverwriteBlockBreakInteractionEvents
+### LevelUP.Shared.OverwriteBlockBreakInteractionEvents
 To do
 
-### LevelUP.Experience
+### LevelUP.Server.Experience
 - GetExperience
 - > Returns the player experience from a level type
 - GetSubExperience
@@ -56,18 +56,33 @@ To do
 - > Increase a player experience from a level type, sub level type and amount
 
 ### Level Calculations
-You can access all levelup calculation by using the class LevelUP.Configuration
+You can access all levelup calculation by using the class LevelUP.Shared.Configuration
 
 # Examples
 - ``Force reduce all experience``
 ```cs
 public override void StartServerSide(ICoreServerAPI api)
 {
-    LevelUP.ExperienceEvents.OnExperienceIncrease += LevelUPOnExperienceIncreased;
+    LevelUP.Server.ExperienceEvents.OnExperienceIncrease += LevelUPOnExperienceIncreased;
 }
 
 private void LevelUPOnExperienceIncreased(IPlayer player, string type, ref ulong amount)
 {
     amount = (ulong)Math.Round(amount * 0.5);
+}
+```
+- ``Notification when player level up``
+```cs
+public override void StartServerSide(ICoreServerAPI api)
+{
+    LevelUP.Server.ExperienceEvents.OnLevelUp += LevelUPOnLeveldUp;
+}
+
+private void LevelUPOnLeveldUp(IPlayer player, string type, ulong exp, int level)
+{
+    if (player is IServerPlayer serverPlayer)
+    {
+        serverPlayer.SendMessage(0, "Congratulations another levelup notification", EnumChatType.Notification);
+    }
 }
 ```
