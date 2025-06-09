@@ -14,6 +14,10 @@ In this section there will be explanations of the classes, events and examples a
 - > Returns the player experience from a level type
 - GetSubExperience
 - > Returns the player sub experience from a level type and sub level type
+- IncreaseExperience
+- > Increase a player experience from a level type and action or amount
+- IncreaseSubExperience
+- > Increase a player experience from a level type, sub level type and amount
 
 ### Level Calculations
 You can access all levelup calculation by using the class LevelUP.Configuration
