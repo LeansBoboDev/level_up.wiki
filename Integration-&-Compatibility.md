@@ -31,7 +31,9 @@ Functions will generally have a reference number, so you can easily change and m
 - OnBowDropChanceRefresh
 - > Player arrow drop chance refreshed
 - OnBowAimingRefresh
-- > Player aiming refreshed
+- > Player bow aiming refreshed
+- OnSpearAimingRefresh
+- > Player spear aiming refreshed
 
 ### LevelUP.Experience
 - GetExperience
