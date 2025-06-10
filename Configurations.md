@@ -82,7 +82,6 @@ base.json is the main configuration for the level up, here you can change a wide
 - hardcorePenaltyDelayInWorldSeconds -> Amount of seconds (ingame seconds) to the player not lose experience when dying again
 - hardcoreMessageWhenDying -> Should appear a death message indicating the experience lost when die?
 - enableLevel... => enable or disable the functionalities for that level
-- cookingFirePitOverflow => if some recipe is missing or 100 players in the server cooking at the same time can cause a firepit overflow, this variavel will stop the cooking experience function to not crash the server, but all experience and new cooking stats will be lost, normally the error for "Cooking overflowed" is cause by a missing cooking recipe in cookingpots.json or cookingsingle.json, when this happens a log will appear indicating the recipe missing.
 - minimumEXPEarned => this is the minimum experience a class can earn from any action
 - enableLevelUpChatMessages => when the player level up he receives a message in the chat indicating the level, false for disabling
 - enableLevelUpExperienceServerLog => all experience earned by the players will be logged in server terminal or server-main.txt in logs folder
