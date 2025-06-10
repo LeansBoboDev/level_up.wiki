@@ -67,7 +67,7 @@ To do
 - > Increase a player experience from a level type, sub level type and amount
 
 ### Level Calculations
-You can access all levelup calculation by using the class LevelUP.Shared.Configuration
+You can access all levelup calculation by using the class LevelUP.Configuration
 
 # Examples
 - ``Force reduce all experience``
