@@ -73,7 +73,10 @@ Now you have access to the LevelUP Events, check below
 - > Player crafted any armor
 
 ### LevelUP.Shared.OverwriteBlockBreakInteractionEvents
-To do
+- OnMiningOre
+- > Player breaked any ore
+- OnHarvestCrop
+- > Player harvested any crop
 
 ### LevelUP.Server.Experience
 - GetExperience
