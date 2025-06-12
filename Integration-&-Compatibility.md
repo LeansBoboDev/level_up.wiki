@@ -71,6 +71,8 @@ Now you have access to the LevelUP Events, check below
 - > Player crafted any item
 - OnSmithingArmor
 - > Player crafted any armor
+- ExecuteSmithItemCraftedCalculations
+- > Execute the smithing craft calculations for a ItemStack and return it
 
 ### LevelUP.Shared.OverwriteBlockBreakInteractionEvents
 - OnMiningOre
