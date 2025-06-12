@@ -134,3 +134,17 @@ private void LevelUPOnPlayerMeleeDoDamageFinish(IPlayer player, DamageSource dam
     }
 }
 ```
+- ``Disable axe levels when a player reach 1000 blocks``
+```cs
+private static ICoreServerAPI serverAPI;
+private void LevelUPOnExperienceIncreased(IPlayer player, string type, ref ulong amount)
+{
+    var posX = player.Entity.Pos.X - serverAPI.World.DefaultSpawnPosition.X;
+    var posZ = player.Entity.Pos.X - serverAPI.World.DefaultSpawnPosition.Z;
+
+    if (posX > 1000)
+        Configuration.enableLevelAxe = false;
+    if (posZ > 1000)
+        Configuration.enableLevelAxe = false;
+}
+```
