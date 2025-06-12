@@ -51,7 +51,26 @@ Now you have access to the LevelUP Events, check below
 - > Player receive damage using shield (after levelup calculation)
 
 ### LevelUP.Shared.OverwriteBlockInteractionEvents
-To do
+- OnKnifeHarvested
+- > Player havested entity with a knife
+- OnHoeTill
+- > Player tilled a soil
+- OnBerryForage
+- > Player harvested a berry bush
+- OnCookedSingle
+- > Player cooked a single type food
+- OnCookedPot
+- > Player cooked a pot
+- OnHammerItem
+- > Player crafted any item using the hammer on anvil
+- OnHammerSmith
+- > Player split the item on anvil
+- OnPanning
+- > Player panned
+- OnSmithingItem
+- > Player crafted any item
+- OnSmithingArmor
+- > Player crafted any armor
 
 ### LevelUP.Shared.OverwriteBlockBreakInteractionEvents
 To do
