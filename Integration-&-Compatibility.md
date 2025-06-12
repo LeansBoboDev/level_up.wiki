@@ -95,7 +95,7 @@ You can access all levelup calculation by using the class LevelUP.Configuration
 
 # Crafting
 ## ExecuteSmithItemCraftedCalculations
-This function is called everytime a player craft any item, if for some reason the player use the same item to craft the tool or armor, it will be rescaled making it even stronger than should be, for this reason levelup will check the item attribute "repaired" if is true it will be ignored, or if the max durability is the same as the actual durability
+This function is called everytime a player craft any item, if for some reason the player use the same item to craft the tool or armor, it will be rescaled making it even stronger than should be, for this reason levelup will check the item attribute "repaired" if is true it will be ignored, or if the max durability is different from actual durability
 
 # Examples
 - ``Force reduce all experience``
