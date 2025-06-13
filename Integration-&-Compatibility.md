@@ -97,6 +97,8 @@ You can access all levelup calculation by using the class LevelUP.Configuration
 ## ExecuteSmithItemCraftedCalculations
 This function is called everytime a player craft any item, if for some reason the player use the same item to craft the tool or armor it will be rescaled making it even stronger than should be, for this reason levelup will check the item attribute "repaired" if is true it will be ignored or if the max durability is different from actual durability
 
+LevelUP only changes the durability of item, because if you change the attack power and mining speed it will change for all tools of that type, for example if levelup changes for "game:copper-axe" ALL copper axes will have that status, because of this reason levelup create 2 new attributes for storing this status: ``attackpower`` and ``{key}_miningspeed``, now the levelup will handle the damage in ``CollectibleObject.GetAttackPower`` and the mining speed on ``BlockBehavior.GetMiningSpeedModifier`` and ``CollectibleObject.GetMiningSpeed`` (one is for the block break and other for hitting animation)
+
 # Examples
 - ``Force reduce all experience``
 ```cs
