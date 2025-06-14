@@ -103,10 +103,12 @@ LevelUP only changes the durability of item, because if you change the attack po
 ## EntityPlayer
 LevelUP store some watched attributes so client can easily view their levels.
 
-- LevelUP_{levelType}
+- LevelUP_{levelType} (long)
 - > Stores the experience the player has with the level
-- LevelUP_Level_{levelType}
+- LevelUP_Level_{levelType} (int)
 - > Stores the current level the player has with the level
+- LevelUP_{levelType}_MiningSpeed (float)
+- > Stores the player LEVEL mining speed increase, so it can handle easily the animation of mining speed
 
 # Examples
 - ``Force reduce all experience``
