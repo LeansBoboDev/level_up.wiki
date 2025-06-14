@@ -18,9 +18,9 @@ Now you have access to the LevelUP Events, check below
 
 ### LevelUP.Server.ExperienceEvents
 - OnExperienceIncrease
-- > Player receive experience, ``amount`` is a reference you can modify it to increase or decrease the quantity received
+- > Player receives experience, ``amount`` is a reference you can modify it to increase or decrease the quantity received
 - OnExperienceSubIncrease
-- > Player receive sub experience, ``amount`` is a reference you can modify it to increase or decrease the quantity received
+- > Player receives sub experience, ``amount`` is a reference you can modify it to increase or decrease the quantity received
 - OnExperienceReduced
 - > Player losed experience, ``amount`` is a reference you can modify it to increase or decrease the quantity received
 - OnLevelUp
@@ -28,17 +28,17 @@ Now you have access to the LevelUP Events, check below
 
 ### LevelUP.Shared.OverwriteDamageInteractionEvents
 - OnPlayerMeleeDoDamageStart
-- > Player do damage with meele weapon (before levelup calculations)
+- > Player does damage with meele weapon (before levelup calculations)
 - OnPlayerMeleeDoDamageFinish
-- > Player do damage with meele weapon (after levelup calculations)
+- > Player does damage with meele weapon (after levelup calculations)
 - OnPlayerRangedDoDamageStart
-- > Player do damage with ranged weapon (before levelup calculations)
+- > Player does damage with ranged weapon (before levelup calculations)
 - OnPlayerRangedDoDamageFinish
-- > Player do damage with ranged weapon (after levelup calculations)
+- > Player does damage with ranged weapon (after levelup calculations)
 - OnPlayerReceiveDamageStart
-- > Player receive damage (before levelup calculation, does not include equipped armors)
+- > Player receives damage (before levelup calculation, does not include equipped armors)
 - OnPlayerReceiveDamageFinish
-- > Player receive damage (after levelup calculations, includes equipped armors, but can be null if the damage does not belong to a entity)
+- > Player receives damage (after levelup calculations, includes equipped armors, but can be null if the damage does not belong to a entity)
 - OnBowDropChanceRefresh
 - > Player arrow drop chance refreshed
 - OnBowAimingRefresh
@@ -46,9 +46,9 @@ Now you have access to the LevelUP Events, check below
 - OnSpearAimingRefresh
 - > Player spear aiming refreshed
 - OnPlayerShieldReceiveDamageStart
-- > Player receive damage using shield (before levelup calculation)
+- > Player receives damage using shield (before levelup calculation)
 - OnPlayerShieldReceiveDamageFinish
-- > Player receive damage using shield (after levelup calculation)
+- > Player receives damage using shield (after levelup calculation)
 
 ### LevelUP.Shared.OverwriteBlockInteractionEvents
 - OnKnifeHarvested
@@ -98,6 +98,15 @@ You can access all levelup calculation by using the class LevelUP.Configuration
 This function is called everytime a player craft any item, if for some reason the player use the same item to craft the tool or armor it will be rescaled making it even stronger than should be, for this reason levelup will check the item attribute "repaired" if is true it will be ignored or if the max durability is different from actual durability
 
 LevelUP only changes the durability of item, because if you change the attack power and mining speed it will change for all tools of that type, for example if levelup changes for "game:copper-axe" ALL copper axes will have that status, because of this reason levelup create 2 new attributes for storing this status: ``attackpower`` and ``{key}_miningspeed``, now the levelup will handle the damage in ``CollectibleObject.GetAttackPower`` and the mining speed on ``BlockBehavior.GetMiningSpeedModifier`` and ``CollectibleObject.GetMiningSpeed`` (one is for the block break and other for hitting animation)
+
+# Watched Attributes
+## EntityPlayer
+LevelUP store some watched attributes so client can easily view their levels.
+
+- LevelUP_{levelType}
+- > Stores the experience the player has with the level
+- LevelUP_Level_{levelType}
+- > Stores the current level the player has with the level
 
 # Examples
 - ``Force reduce all experience``
