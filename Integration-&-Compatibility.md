@@ -103,7 +103,7 @@ LevelUP only changes the durability of item, because if you change the attack po
 ## EntityPlayer
 LevelUP store some watched attributes so client can easily view their levels.
 
-- `LevelUP_{levelType} (long)`
+- `LevelUP_{levelType}` (long)
 - > Stores the experience the player has with the level
 - `LevelUP__{levelType}_Sub_{subLevelType}` (long)
 - > Stores the experience the player has with the sub level
