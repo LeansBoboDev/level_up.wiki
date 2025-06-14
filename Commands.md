@@ -1,3 +1,5 @@
+If you are removing the mod consider using the command ``resetplayerstatus`` and ``resetplayerlevels``
+
 Some commands for handling the LevelUP system, only players with root privileges can use it or server console.
 
 The ``name`` can be the player name or the player UID
