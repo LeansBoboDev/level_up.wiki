@@ -24,7 +24,7 @@ Now you have access to the LevelUP Events, check below
 - OnExperienceReduced
 - > Player losed experience, ``amount`` is a reference you can modify it to increase or decrease the quantity received
 - OnLevelUp
-- > Player leveled up
+- > Player leveled up, if is a sublevel that leveled up the `type` variable will come with a "/": "Smithing/Knife"
 
 ### LevelUP.Shared.OverwriteDamageInteractionEvents
 - OnPlayerMeleeDoDamageStart
