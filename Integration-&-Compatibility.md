@@ -105,8 +105,12 @@ LevelUP store some watched attributes so client can easily view their levels.
 
 - LevelUP_{levelType} (long)
 - > Stores the experience the player has with the level
+- LevelUP_{levelType}_Sub_{subLevelType}
+- > Stores the experience the player has with the sub level
 - LevelUP_Level_{levelType} (int)
-- > Stores the current level the player has with the level
+- > Stores the current level the player has
+- - LevelUP_Level_{levelType}_Sub_{subLevelType}
+- > Stores the current sub level the player has
 - LevelUP_{levelType}_MiningSpeed (float)
 - > Stores the player LEVEL mining speed increase, so it can handle easily the animation of mining speed
 
