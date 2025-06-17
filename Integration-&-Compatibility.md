@@ -114,6 +114,14 @@ LevelUP store some watched attributes so client can easily view their levels. (C
 - `LevelUP_{levelType}_MiningSpeed (float)`
 - > Stores the player LEVEL mining speed increase, so it can handle easily the animation of mining speed
 
+# LevelUP.Server.Instance
+- CommunicationChannel
+- > Communication channel used to send data to the client
+- UpdatePlayerLevels
+- > Force refresh player levels and status
+- ResetPlayerLevels
+- > Reduce all player levels, does not reduce only the level progress, ``overwriteLose`` indicates the progress lose calculation: ``0.2`` -> 80% lose rate, ``0.5`` -> 50% loserate, ``0.8`` -> 20% loserate
+
 # Examples
 - ``Force reduce all experience``
 ```cs
