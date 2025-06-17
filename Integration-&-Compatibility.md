@@ -120,7 +120,7 @@ LevelUP store some watched attributes so client can easily view their levels. (C
 - UpdatePlayerLevels
 - > Force refresh player levels and status
 - ResetPlayerLevels
-- > Reduce all player levels, does not reduce only the level progress, ``overwriteLose`` indicates the progress lose calculation: ``0.2`` -> 80% lose rate, ``0.5`` -> 50% loserate, ``0.8`` -> 20% loserate
+- > Reduce all player levels, reduce only the level progress, ``overwriteLose`` indicates the progress lose calculation: ``0.2`` -> 80% lose rate, ``0.5`` -> 50% loserate, ``0.8`` -> 20% loserate
 
 # Examples
 - ``Force reduce all experience``
