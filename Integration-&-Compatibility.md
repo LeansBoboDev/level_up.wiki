@@ -122,6 +122,17 @@ LevelUP store some watched attributes so client can easily view their levels. (C
 - ResetPlayerLevels
 - > Reduce all player levels, reduce only the level progress, ``overwriteLose`` indicates the progress lose calculation: ``0.2`` -> 80% lose rate, ``0.5`` -> 50% loserate, ``0.8`` -> 20% loserate
 
+# Custom Level
+``Register your new level``
+```cs
+LevelUP.Configuration.RegisterNewLevelTypeEXP("MyCustomLevel", (exp) =>
+{
+    Console.WriteLine("My custom level calculation");
+    return 0;
+});
+```
+Now you can use the function ``LevelUP.Server.Experience.IncreaseExperience(player, "MyCustomLevel", amount)`` to increase player experience for that function
+
 # Examples
 - ``Force reduce all experience``
 ```cs
@@ -183,5 +194,55 @@ private void LevelUPOnExperienceIncreased(IPlayer player, string type, ref ulong
         LevelUP.Configuration.enableLevelAxe = false;
     if (posZ > 1000)
         LevelUP.Configuration.enableLevelAxe = false;
+}
+```
+
+- ``Custom Level``
+```cs
+public static int GlobalGetLevelByEXP(ulong exp)
+{
+    double baseExp = 100.0;
+    double multiplier = 0.1;
+
+    if (multiplier <= 1.0)
+    {
+        return (int)(exp / baseExp);
+    }
+
+    double expDouble = exp;
+
+    double level = Math.Log((expDouble * (multiplier - 1) / baseExp) + 1) / Math.Log(multiplier);
+
+    return Math.Max(0, (int)Math.Floor(level));
+}
+
+public override void StartServerSide(ICoreServerAPI api)
+{
+    LevelUP.Configuration.RegisterNewLevelTypeEXP("Global", GlobalGetLevelByEXP);
+    LevelUP.Server.ExperienceEvents.OnExperienceIncrease += LevelUPOnPlayerExperienceIncrease;
+}
+
+private void LevelUPOnPlayerExperienceIncrease(IPlayer player, string type, ref ulong amount)
+{
+    if (type != "Global")
+    {
+        // Increase global levels
+        LevelUP.Server.Experience.IncreaseExperience(player, "Global", amount);
+
+        // Check if player level up
+        int previousLevel = player.Entity.WatchedAttributes.GetInt("LevelUP_Level_Global");
+        ulong exp = LevelUP.Server.Experience.GetExperience(player, "Global");
+        int nextLevel = Configuration.GlobalGetLevelByEXP(exp);
+
+        // Update global for level up
+        player.Entity.WatchedAttributes.SetLong("LevelUP_Global", (long)exp);
+        player.Entity.WatchedAttributes.SetInt("LevelUP_Level_Global", nextLevel);
+        // Update global for rpg overlay
+        player.Entity.WatchedAttributes.SetInt("RPGOverlayEntityLevel", nextLevel);
+
+        // Send message if player level up
+        if (previousLevel < nextLevel && player is IServerPlayer serverPlayer)
+            LevelUP.Server.Instance.CommunicationChannel.SendPacket(new LevelUP.ServerMessage() { message = $"playerlevelup&{nextLevel}&{"Global"}" }, serverPlayer);
+    }
 }
 ```
