@@ -93,6 +93,9 @@ Now you have access to the LevelUP Events, check below
 ### Level Calculations
 You can access all levelup calculation by using the class LevelUP.Configuration
 
+### Level Loaded Configuration
+You can access all levelup saved assets by using the class LevelUP.Configuration
+
 # Crafting
 ## LevelUP.Shared.OverwriteBlockInteraction.ExecuteSmithItemCraftedCalculations
 This function is called everytime a player craft any item, if for some reason the player use the same item to craft the tool or armor it will be rescaled making it even stronger than should be, for this reason levelup will check the item attribute "repaired" if is true it will be ignored or if the max durability is different from actual durability
