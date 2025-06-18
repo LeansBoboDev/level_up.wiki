@@ -130,6 +130,8 @@ LevelUP.Configuration.RegisterNewLevelTypeEXP("MyCustomLevel", (exp) =>
     Console.WriteLine("My custom level calculation");
     return 0;
 });
+foreach (string playerClass in LevelUP.Configuration.ClassExperience.Keys)
+    LevelUP.Configuration.RegisterNewClassLevel(playerClass, "MyCustomLevel", 1.0f);
 ```
 Now you can use the function ``LevelUP.Server.Experience.IncreaseExperience(player, "MyCustomLevel", amount)`` to increase player experience for that function
 
