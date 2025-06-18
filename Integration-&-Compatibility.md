@@ -218,7 +218,9 @@ public static int GlobalGetLevelByEXP(ulong exp)
 
 public override void StartServerSide(ICoreServerAPI api)
 {
-    LevelUP.Configuration.RegisterNewLevelTypeEXP("Global", GlobalGetLevelByEXP);
+
+    foreach (string playerClass in LevelUP.Configuration.ClassExperience.Keys)
+        LevelUP.Configuration.RegisterNewClassLevel(playerClass, "Global", 1.0f);
     LevelUP.Server.ExperienceEvents.OnExperienceIncrease += LevelUPOnPlayerExperienceIncrease;
 }
 
