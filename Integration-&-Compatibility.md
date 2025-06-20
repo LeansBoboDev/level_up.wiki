@@ -133,6 +133,7 @@ LevelUP.Configuration.RegisterNewLevelTypeEXP("MyCustomLevel", (exp) =>
     Console.WriteLine("My custom level calculation");
     return 0;
 });
+LevelUP.Configuration.RegisterNewMaxLevelByLevelTypeEXP("MyCustomLevel", 999);
 foreach (string playerClass in LevelUP.Configuration.ClassExperience.Keys)
     LevelUP.Configuration.RegisterNewClassLevel(playerClass, "MyCustomLevel", 1.0f);
 ```
@@ -227,6 +228,7 @@ public override void StartServerSide(ICoreServerAPI api)
     foreach (string playerClass in LevelUP.Configuration.ClassExperience.Keys)
         LevelUP.Configuration.RegisterNewClassLevel(playerClass, "Global", 1.0f);
     LevelUP.Configuration.RegisterNewLevelTypeEXP("Global", GlobalGetLevelByEXP);
+    LevelUP.Configuration.RegisterNewMaxLevelByLevelTypeEXP("Global", 999);
     LevelUP.Server.ExperienceEvents.OnExperienceIncrease += LevelUPOnPlayerExperienceIncrease;
 }
 
