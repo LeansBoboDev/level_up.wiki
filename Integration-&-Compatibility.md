@@ -130,7 +130,12 @@ LevelUP store some watched attributes so client can easily view their levels. (C
 ```cs
 LevelUP.Configuration.RegisterNewLevelTypeEXP("MyCustomLevel", (exp) =>
 {
-    Console.WriteLine("My custom level calculation");
+    Console.WriteLine("My custom exp levels calculation");
+    return 0;
+});
+LevelUP.Configuration.RegisterNewEXPLevelType("MyCustomLevel", (level) =>
+{
+    Console.WriteLine("My custom function to get currently exp from level");
     return 0;
 });
 LevelUP.Configuration.RegisterNewMaxLevelByLevelTypeEXP("MyCustomLevel", 999);
