@@ -116,7 +116,7 @@ LevelUP store some watched attributes so client can easily view their levels. (C
 - > Stores the current sub level the player has
 - `LevelUP_{levelType}_MiningSpeed (float)`
 - > Stores the player LEVEL mining speed increase, so it can handle easily the animation of mining speed
-- `LevelUP_{levelType}_RemainingNextLevelPercentage` (float)
+- `LevelUP_Level_{levelType}_RemainingNextLevelPercentage` (float)
 - > Stores the player remaining in percentage for the next level 0 -> 100
 
 # LevelUP.Server.Instance
