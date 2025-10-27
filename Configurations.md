@@ -80,6 +80,7 @@ base.json is the main configuration for the level up, here you can change a wide
 - enableHardcore => enable or disable losing experience when the player dies
 - hardcoreLosePercentage => the percentage that the player will CONTINUE with, for example you have 100 experience and you want to lose only 20% of it, you need to use the ``0.8``, 50% use the ``0.5``, 80% use the ``0.2``
 - hardcorePenaltyDelayInWorldSeconds -> Amount of seconds (ingame seconds) to the player not lose experience when dying again
+- hardcoreIgnoreLevelMinimum -> if false the exp lost is calculated by the current level to the previous one, if true the calculation is all the experience
 - hardcoreMessageWhenDying -> Should appear a death message indicating the experience lost when die?
 - enableLevel... => enable or disable the functionalities for that level
 - minimumEXPEarned => this is the minimum experience a class can earn from any action
