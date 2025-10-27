@@ -234,6 +234,7 @@ public override void StartServerSide(ICoreServerAPI api)
 
     foreach (string playerClass in LevelUP.Configuration.ClassExperience.Keys)
         LevelUP.Configuration.RegisterNewClassLevel(playerClass, "Global", 1.0f);
+    LevelUP.Configuration.RegisterNewLevel("Global");
     LevelUP.Configuration.RegisterNewLevelTypeEXP("Global", GlobalGetLevelByEXP);
     LevelUP.Configuration.RegisterNewMaxLevelByLevelTypeEXP("Global", 999);
     LevelUP.Server.ExperienceEvents.OnExperienceIncrease += LevelUPOnPlayerExperienceIncrease;
