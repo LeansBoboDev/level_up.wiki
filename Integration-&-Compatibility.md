@@ -43,6 +43,8 @@ Now you have access to the LevelUP Events, check below
 - > Player arrow drop chance refreshed
 - OnBowAimingRefresh
 - > Player bow aiming refreshed
+- OnSlingshotAimingRefresh
+- > Player slingshot aiming refreshed
 - OnSpearAimingRefresh
 - > Player spear aiming refreshed
 - OnPlayerShieldReceiveDamageStart
