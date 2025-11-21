@@ -49,6 +49,8 @@ Now you have access to the LevelUP Events, check below
 - > Player receives damage using shield (before levelup calculation)
 - OnPlayerShieldReceiveDamageFinish
 - > Player receives damage using shield (after levelup calculation)
+- OnHungerConsumed
+- > Player receives hunger damage (before levelup reducer)
 
 ### LevelUP.Shared.OverwriteBlockInteractionEvents
 - OnKnifeHarvested
