@@ -122,6 +122,8 @@ LevelUP store some watched attributes so client can easily view their levels. (C
 - > Stores the player LEVEL mining speed increase, so it can handle easily the animation of mining speed
 - `LevelUP_Level_{levelType}_RemainingNextLevelPercentage` (float)
 - > Stores the player remaining in percentage for the next level 0 -> 100
+- `LevelUP_MetabolismReceiveMultiply (float)`
+- > Metabolism multiply reducer of saturation
 
 # LevelUP.Server.Instance
 - CommunicationChannel
