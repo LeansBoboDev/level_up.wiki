@@ -26,7 +26,7 @@ Now you have access to the LevelUP Events, check below
 - OnLevelUp
 - > Player leveled up, if is a sublevel that leveled up the `type` variable will come with a "/": "Smithing/Knife"
 
-### LevelUP.Shared.OverwriteDamageInteractionEvents
+### LevelUP.Server.OverwriteDamageInteractionEvents
 - OnPlayerMeleeDoDamageStart
 - > Player does damage with meele weapon (before levelup calculations)
 - OnPlayerMeleeDoDamageFinish
@@ -39,50 +39,54 @@ Now you have access to the LevelUP Events, check below
 - > Player receives damage (before levelup calculation, does not include equipped armors)
 - OnPlayerReceiveDamageFinish
 - > Player receives damage (after levelup calculations, includes equipped armors, but can be null if the damage does not belong to a entity)
+### LevelUP.Server.LevelBowEvents
 - OnBowDropChanceRefresh
 - > Player arrow drop chance refreshed
 - OnBowAimingRefresh
 - > Player bow aiming refreshed
+### LevelUP.Server.LevelSlingshotEvents
 - OnSlingshotAimingRefresh
 - > Player slingshot aiming refreshed
+### LevelUP.Server.LevelSpearEvents
 - OnSpearAimingRefresh
 - > Player spear aiming refreshed
-- OnPlayerShieldReceiveDamageStart
-- > Player receives damage using shield (before levelup calculation)
-- OnPlayerShieldReceiveDamageFinish
-- > Player receives damage using shield (after levelup calculation)
-- OnHungerConsumed
-- > Player receives hunger damage (before levelup reducer)
-
-### LevelUP.Shared.OverwriteBlockInteractionEvents
+### LevelUP.Server.LevelShieldEvents
+- OnShieldRefreshed
+- > Shield status refreshed with player level
+### LevelUP.Server.LevelKnifeEvents
 - OnKnifeHarvested
 - > Player havested entity with a knife
+### LevelUP.Server.LevelFarmingEvents
 - OnHoeTill
 - > Player tilled a soil
 - OnBerryForage
 - > Player harvested a berry bush
+- OnHarvestCrop
+- > Player harvested any crop
+### LevelUP.Server.LevelCookingEvents
 - OnCookedSingle
 - > Player cooked a single type food
 - OnCookedPot
 - > Player cooked a pot
+### LevelUP.Server.LevelHammerEvents
 - OnHammerItem
 - > Player crafted any item using the hammer on anvil
 - OnHammerSmith
+### LevelUP.Server.LevelPanningEvents
 - > Player split the item on anvil
 - OnPanning
+### LevelUP.Server.LevelSmithingEvents
 - > Player panned
 - OnSmithingItem
 - > Player crafted any item
 - OnSmithingArmor
 - > Player crafted any armor
+### LevelUP.Server.LevelSmithing
 - ExecuteSmithItemCraftedCalculations
 - > Execute the smithing craft calculations for a ItemStack and return it
-
-### LevelUP.Shared.OverwriteBlockBreakInteractionEvents
+### LevelUP.Server.LevelPickaxeEvents
 - OnMiningOre
 - > Player breaked any ore
-- OnHarvestCrop
-- > Player harvested any crop
 
 ### LevelUP.Server.Experience
 - GetExperience
@@ -98,13 +102,13 @@ Now you have access to the LevelUP Events, check below
 You can access all levelup calculation by using the class LevelUP.Configuration
 
 ### Level Loaded Configuration
-You can access all levelup saved assets by using the class LevelUP.Configuration
+You can access all levelup saved assets by using the class LevelUP.Configuration, both client and server is sync with the configs
 
 # Crafting
 ## LevelUP.Shared.OverwriteBlockInteraction.ExecuteSmithItemCraftedCalculations
 This function is called everytime a player craft any item, if for some reason the player use the same item to craft the tool or armor it will be rescaled making it even stronger than should be, for this reason levelup will check the item attribute "repaired" if is true it will be ignored or if the max durability is different from actual durability
 
-LevelUP only changes the durability of item, because if you change the attack power and mining speed it will change for all tools of that type, for example if levelup changes for "game:copper-axe" ALL copper axes will have that status, because of this reason levelup create 2 new attributes for storing this status: ``attackpower`` and ``{key}_miningspeed``, now the levelup will handle the damage in ``CollectibleObject.GetAttackPower`` and the mining speed on ``BlockBehavior.GetMiningSpeedModifier`` and ``CollectibleObject.GetMiningSpeed`` (one is for the block break and other for hitting animation)
+LevelUP only changes the durability of item, because if you change the attack power and mining speed it will change for all tools of that type, for example if levelup changes for "game:copper-axe" ALL copper axes will have that status, because of this reason levelup create 2 new attributes for storing this status: ``attackpower`` and ``{key}_miningspeed``, now the levelup will handle the damage in ``CollectibleObject.GetAttackPower`` and the mining speed on ``CollectibleObject.GetMiningSpeed``
 
 # Watched Attributes
 ## EntityPlayer
@@ -122,8 +126,6 @@ LevelUP store some watched attributes so client can easily view their levels. (C
 - > Stores the player LEVEL mining speed increase, so it can handle easily the animation of mining speed
 - `LevelUP_Level_{levelType}_RemainingNextLevelPercentage` (float)
 - > Stores the player remaining in percentage for the next level 0 -> 100
-- `LevelUP_MetabolismReceiveMultiply (float)`
-- > Metabolism multiply reducer of saturation
 
 # LevelUP.Server.Instance
 - CommunicationChannel
@@ -218,6 +220,7 @@ private void LevelUPOnExperienceIncreased(IPlayer player, string type, ref ulong
 ```
 
 - ``Custom Level``
+Create any icon in your project ``assets/levelup/textures/levelname.png``, if icon is not provided will not be show in level view
 ```cs
 public static int GlobalGetLevelByEXP(ulong exp)
 {
