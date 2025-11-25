@@ -278,8 +278,7 @@ private void LevelUPOnPlayerExperienceIncrease(IPlayer player, string type, ref 
 ```
 
 - ``Custom Armor Type``
-The best example you can get is literally on the mod codes [LevelLeatherArmor.cs](https://github.com/LeandroTheDev/level_up/blob/main/LevelUP/Server/LevelLeatherArmor.cs), all you need is inside it, you can copy all the code change the name to the type you want. of course you need to call ``Patch()`` and ``Init()`` functions in serverside and change the configurations.
-- > Instance.api is ICoreServerAPI
+The best example you can get is literally on the mod codes [LevelLeatherArmor.cs](https://github.com/LeandroTheDev/level_up/blob/main/LevelUP/Server/LevelLeatherArmor.cs), all you need is inside it, you can copy all the code change the name to the type you want. of course you need to call ``Patch()`` and ``Init()`` functions in serverside and change the configurations. (Instance.api is ICoreServerAPI)
 
 - ``Custom Weapon Type``
 The same way as the ``Custom Armor Type`` you can simple get any example in [LevelAxe.cs](https://github.com/LeandroTheDev/level_up/blob/main/LevelUP/Server/LevelAxe.cs)
