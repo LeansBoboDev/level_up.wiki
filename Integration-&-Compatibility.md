@@ -1,9 +1,11 @@
 ## Introduction
-In this section there will be explanations of the classes, events and examples available for you to integrate your mod with LevelUP
+In this section there will be explanations of the classes, events and examples available for you to integrate your mod with LevelUP.
 
-LevelUP works mostly on server side, and all events should be running on the ``EnumAppSide.Server``, for security porpuses
+LevelUP works mostly on server side, and all events should be running on the ``EnumAppSide.Server``, for security porpuses, rare situations are controlled by the client side.
 
-Functions will generally have a reference number, so you can easily change and modify the numbers as you wish
+Functions will generally have a reference number, so you can easily change and modify the numbers as you wish.
+
+If you need to integrate with your mod and something is missing that you need, you can create a pull request.
 
 ``Starting:`` Create your own mod and import the ``LevelUP.dll`` in the mod csproj
 ```xml
