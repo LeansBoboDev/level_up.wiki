@@ -258,15 +258,6 @@ private void LevelUPOnPlayerExperienceIncrease(IPlayer player, string type, ref 
     {
         // Increase global levels
         LevelUP.Server.Experience.IncreaseExperience(player, "Global", amount);
-
-        // Check if player level up
-        int previousLevel = player.Entity.WatchedAttributes.GetInt("LevelUP_Level_Global");
-        ulong exp = LevelUP.Server.Experience.GetExperience(player, "Global");
-        int nextLevel = Configuration.GlobalGetLevelByEXP(exp);
-
-        // Update global for level up
-        player.Entity.WatchedAttributes.SetLong("LevelUP_Global", (long)exp);
-        player.Entity.WatchedAttributes.SetInt("LevelUP_Level_Global", nextLevel);
     }
 }
 ```
