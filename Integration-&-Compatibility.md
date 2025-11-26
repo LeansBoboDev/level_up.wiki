@@ -111,9 +111,13 @@ You can access all levelup saved assets by using the class LevelUP.Configuration
 
 This function is called everytime a player craft any item, if for some reason the player use the same item to craft the tool or armor it will be rescaled making it even stronger than should be, for this reason levelup will check the item attribute "repaired" if is true it will be ignored or if the max durability is different from actual durability
 
-LevelUP only changes the durability of item, because if you change the attack power and mining speed it will change for all tools of that type, for example if levelup changes for "game:copper-axe" ALL copper axes will have that status, because of this reason levelup create 2 new attributes for storing this status: ``attackpower`` and ``{key}_miningspeed``, now the levelup will handle the damage in ``CollectibleObject.GetAttackPower`` and the mining speed on ``CollectibleObject.GetMiningSpeed``
+LevelUP only changes the durability of item, because if you change the attack power and mining speed it will change for all tools of that type, for example if levelup changes for "game:copper-axe" ALL copper axes will have that status, because of this reason levelup create 2 new attributes for storing this status: ``attackpower`` and ``{key}_miningspeed``, now the levelup will handle the damage in ``CollectibleObject.GetAttackPower`` and the mining speed on ``CollectibleObject.GetMiningSpeed``.
 
-For armor to work correctly is necessary to add base attributes to use in calculations, new attributes created: ``BaseFlatDamageReduction``, ``BaseRelativeProtection``, ``BaseHealingEffectivness``, ``BaseHungerRate``, ``BaseRangedWeaponsAccuracy``, ``BaseRangedWeaponsSpeed``, ``BaseWalkSpeed``
+For armor to work correctly is necessary to add base attributes to use in calculations, new attributes created: ``BaseFlatDamageReduction``, ``BaseRelativeProtection``, ``BaseHealingEffectivness``, ``BaseHungerRate``, ``BaseRangedWeaponsAccuracy``, ``BaseRangedWeaponsSpeed``, ``BaseWalkSpeed``.
+
+Shield also have base attributes: ``BasePassiveProjectile``, ``BaseActiveProjectile``, ``BasePassive``, ``BaseActive``, ``BaseProjectileDamageAbsorption``, ``BaseDamageAbsorption``.
+
+These attributes can be found on any ItemStack.Item.Attributes
 
 # Watched Attributes
 ## EntityPlayer
