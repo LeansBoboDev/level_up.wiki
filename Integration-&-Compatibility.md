@@ -113,6 +113,8 @@ This function is called everytime a player craft any item, if for some reason th
 
 LevelUP only changes the durability of item, because if you change the attack power and mining speed it will change for all tools of that type, for example if levelup changes for "game:copper-axe" ALL copper axes will have that status, because of this reason levelup create 2 new attributes for storing this status: ``attackpower`` and ``{key}_miningspeed``, now the levelup will handle the damage in ``CollectibleObject.GetAttackPower`` and the mining speed on ``CollectibleObject.GetMiningSpeed``
 
+For armor to work correctly is necessary to add base attributes to use in calculations, new attributes created: ``BaseFlatDamageReduction``, ``BaseRelativeProtection``, ``BaseHealingEffectivness``, ``BaseHungerRate``, ``BaseRangedWeaponsAccuracy``, ``BaseRangedWeaponsSpeed``, ``BaseWalkSpeed``
+
 # Watched Attributes
 ## EntityPlayer
 LevelUP store some watched attributes so client can easily view their levels. (Changing these watched attributes will have no effect to the server this is only for client visual)
