@@ -14,7 +14,7 @@ If you need to integrate with your mod and something is missing that you need, y
       <HintPath>$(VINTAGE_STORY)/Mods/LevelUP/LevelUP.dll</HintPath>
       <Private>false</Private>
     </Reference>
-  </ItemGroup>
+</ItemGroup>
 ```
 Now you have access to the LevelUP Events, check below
 
