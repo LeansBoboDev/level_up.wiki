@@ -35,13 +35,20 @@ levelstats folders stores all others data about the level system, and for each l
 - levelIncreaseChanceToDoublePerLevel => the base amount for increasing the levelBaseChanceToDouble every level
 - levelIncreaseChanceToDoublePerLevelReducerPerLevel => every this level will reduce the levelIncreaseChanceToDoublePerLevel amount
 - levelIncreaseChanceToDoublePerLevelReducer => actual quantity to reduce for every levelIncreaseChanceToDoublePerLevelReducerPerLevel
-- levelArmorBaseDamageReduction => base reduction for damage received using this type of armor
-- levelArmorDamageReductionPerLevel => reduction earned per player level
-- levelArmorEXPIncreaseByAmountDamage => every damage the player receive will multiply by levelArmorEXPIncreaseByAmountDamage amount
 - levelArmorEXPPerReceiveHit => the base experience earned every damage received
-- levelArmorEXPIncreaseByAmountDamage => multiply levelArmorEXPPerReceiveHit earned for every levelArmorEXPIncreaseByAmountDamage
-- levelBaseReduction => base reduction for incoming damage received using this type of tool
-- levelIncrementReductionPerLevel => amount of reduction reduced every player level
+- levelArmorEXPIncreaseByAmountDamage => multiply levelArmorEXPPerReceiveHit earned for every this amount of damage received
+
+Armor damage reduction is no longer a single generic pair of keys, each armor type (Leather, Chain, Brigandine, Lamellar, Plate, Scale) has its own two independent groups of 4 keys, prefixed by the armor type instead of ``level``:
+- levelRelativeProtectionMultiply / levelRelativeProtectionMultiplyPerLevel / levelRelativeProtectionMultiplyReductionEveryLevel / levelRelativeProtectionMultiplyReductionPerReduce => base relative protection multiplier, how much it increases per level, and the difficulty reduction of that increase over levels (same pattern as the chance/reduction keys above)
+- levelFlatDamageReductionMultiply / levelFlatDamageReductionMultiplyPerLevel / levelFlatDamageReductionMultiplyReductionEveryLevel / levelFlatDamageReductionMultiplyReductionPerReduce => same as above but for the flat damage reduction multiplier
+
+Shield also does not use a generic reduction pair, it has 6 independent base/per-level pairs, prefixed with ``shield`` instead of ``level``:
+- shieldBasePassiveProjectile / shieldPassiveProjectilePerLevel
+- shieldBaseActiveProjectile / shieldActiveProjectilePerLevel
+- shieldBasePassive / shieldPassivePerLevel
+- shieldBaseActive / shieldActivePerLevel
+- shieldBaseProjectileDamageAbsorption / shieldProjectileDamageAbsorptionPerLevel
+- shieldBaseDamageAbsorption / shieldDamageAbsorptionPerLevel
 - levelBaseFreshHoursMultiply => base hours for rooting the food
 - levelFreshHoursMultiplyPerLevel => how much the fresh hours will be increased every level for each cooking
 - levelBaseChanceToIncreaseServings => base chance to increase the servings for cooking pots
@@ -64,7 +71,7 @@ cookingpots.json stores all cooked pots ids and the experience to multiply, cook
 Cooking pots and single cookings works in differents ways so is necessary to not add cookings singles in cooking pots and cooking pots in cooking singles.
 
 ### Armors
-levelarmoritems.json stores all armors for that level and the resistance multiply.
+Each armor type has its own ``{type}armoritems.json`` file storing which items count as that armor type and the resistance multiply: leatherarmoritems.json, chainarmoritems.json, brigandinearmoritems.json, lamellararmoritems.json, platearmoritems.json, scalearmoritems.json.
 
 ### Hammers
 hammersmiths.json stores the ingots that will retrieve the nugget when splitting the ingot with the hammer
@@ -78,11 +85,12 @@ entityexp folder stores all tools levels that the player will earn by killing en
 # Base
 base.json is the main configuration for the level up, here you can change a wider range of settings
 - enableHardcore => enable or disable losing experience when the player dies
-- hardcoreLosePercentage => the percentage that the player will CONTINUE with, for example you have 100 experience and you want to lose only 20% of it, you need to use the ``0.8``, 50% use the ``0.5``, 80% use the ``0.2``
+- hardcoreLosePercentage => the percentage of the current level progress that is actually LOST, for example you have 100 experience towards the next level and you want to lose only 20% of it, use ``0.2``, to lose 50% use ``0.5``, to lose 80% use ``0.8`` (default is ``0.8``)
 - hardcorePenaltyDelayInWorldSeconds -> Amount of seconds (ingame seconds) to the player not lose experience when dying again
 - hardcoreIgnoreLevelMinimum -> if false the exp lost is calculated by the current level to the previous one, if true the calculation is all the experience
 - hardcoreMessageWhenDying -> Should appear a death message indicating the experience lost when die?
-- enableLevel... => enable or disable the functionalities for that level
+- enableLevel... => enable or disable the functionalities for that level, e.g. ``enableLevelMetabolism`` toggles the Metabolism level
+- enableLevelUPUIDSecurity => extra security check validating the player UID length, disabled by default
 - minimumEXPEarned => this is the minimum experience a class can earn from any action
 - enableLevelUpChatMessages => when the player level up he receives a message in the chat indicating the level, false for disabling
 - enableLevelUpExperienceServerLog => all experience earned by the players will be logged in server terminal or server-main.txt in logs folder
